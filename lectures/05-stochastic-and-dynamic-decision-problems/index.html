@@ -1,0 +1,1741 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Business-friendly Dynamic Decision Making notes with DDM notation, examples, math, and diagrams.">
+      
+      
+        <meta name="author" content="Asjad">
+      
+      
+      
+        <link rel="prev" href="../04-dynamism/">
+      
+      
+        <link rel="next" href="../06-approximate-dynamic-programming/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>5. Stochastic and Dynamic Decision Problems - Dynamic Decision Making Mini-Book</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-stochastic-and-dynamic-decision-problems" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Dynamic Decision Making Mini-Book" class="md-header__button md-logo" aria-label="Dynamic Decision Making Mini-Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Dynamic Decision Making Mini-Book
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. Stochastic and Dynamic Decision Problems
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../01-overview/" class="md-tabs__link">
+          
+  
+  
+  Lectures
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../appendices/extended-study-notes/" class="md-tabs__link">
+          
+  
+  
+  Appendices
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Dynamic Decision Making Mini-Book" class="md-nav__button md-logo" aria-label="Dynamic Decision Making Mini-Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Dynamic Decision Making Mini-Book
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lectures
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-information-modeling-and-decision-making/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Information Modeling and Decision Making
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-stochasticity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Stochasticity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-dynamism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Dynamism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Stochastic and Dynamic Decision Problems
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Stochastic and Dynamic Decision Problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-markov-decision-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Markov Decision Processes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-bellman-equation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Bellman Equation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-exact-dynamic-programming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Exact Dynamic Programming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-curses-of-dimensionality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Curses of Dimensionality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-exam-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Exam Template
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-bellman-as-a-business-balance-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Bellman as a Business Balance Sheet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-slide-worked-example-parcel-replenishment-recursion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Slide Worked Example: Parcel Replenishment Recursion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-slide-numbers-why-exact-dp-breaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Slide Numbers: Why Exact DP Breaks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-approximate-dynamic-programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Approximate Dynamic Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-sampling-methods-i/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Sampling Methods I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-sampling-methods-ii/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Sampling Methods II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-supervised-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Supervised Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-reinforcement-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Reinforcement Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-combined-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Combined Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-preparation-for-the-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Preparation for the Exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/extended-study-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extended Study Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/worked-tutorial-bank/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Tutorial Bank
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/formula-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formula Sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendices/source-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-markov-decision-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Markov Decision Processes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-bellman-equation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Bellman Equation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-exact-dynamic-programming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Exact Dynamic Programming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-curses-of-dimensionality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Curses of Dimensionality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-exam-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Exam Template
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-bellman-as-a-business-balance-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Bellman as a Business Balance Sheet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-slide-worked-example-parcel-replenishment-recursion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Slide Worked Example: Parcel Replenishment Recursion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-slide-numbers-why-exact-dp-breaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Slide Numbers: Why Exact DP Breaks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="5-stochastic-and-dynamic-decision-problems">5. Stochastic and Dynamic Decision Problems<a class="headerlink" href="#5-stochastic-and-dynamic-decision-problems" title="Permanent link">&para;</a></h1>
+<h3 id="51-markov-decision-processes">5.1 Markov Decision Processes<a class="headerlink" href="#51-markov-decision-processes" title="Permanent link">&para;</a></h3>
+<p><strong>Intuition</strong></p>
+<p>An MDP is the course's formal container for stochastic dynamic decision problems. It says:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>If I know the current state and choose a decision, I can describe immediate reward/cost and possible next states.
+</span></code></pre></div>
+<p>The state should summarize everything decision-relevant. You do not need the whole history if the state contains what matters for future decisions.</p>
+<p><strong>Formal definition</strong></p>
+<p>An MDP has:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Notation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>state</td>
+<td><span class="arithmatex">\(S_k\in\mathcal{S}\)</span></td>
+<td>information available before decision <span class="arithmatex">\(k\)</span></td>
+</tr>
+<tr>
+<td>decision</td>
+<td><span class="arithmatex">\(x\in X(S_k)\)</span></td>
+<td>feasible action in state <span class="arithmatex">\(S_k\)</span></td>
+</tr>
+<tr>
+<td>reward/cost</td>
+<td><span class="arithmatex">\(R(S_k,x)\)</span></td>
+<td>immediate business impact</td>
+</tr>
+<tr>
+<td>post-decision state</td>
+<td><span class="arithmatex">\(S_k^x\)</span></td>
+<td>state after decision, before new randomness</td>
+</tr>
+<tr>
+<td>stochastic information</td>
+<td><span class="arithmatex">\(\omega_{k+1}\)</span></td>
+<td>new information revealed after the decision</td>
+</tr>
+<tr>
+<td>transition probabilities</td>
+<td><span class="arithmatex">\(P:\mathcal{S}\times X\times\mathcal{S}\rightarrow[0,1]\)</span></td>
+<td>probabilities of next states</td>
+</tr>
+<tr>
+<td>horizon</td>
+<td><span class="arithmatex">\(k=0,1,\ldots,K\)</span></td>
+<td>decision points in the problem</td>
+</tr>
+</tbody>
+</table>
+<p>Transition probability:</p>
+<div class="arithmatex">\[
+P(S_{k+1}\mid S_k,x)
+\]</div>
+<p>Translation:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Given current state and decision, this is the probability of each possible next state.
+</span></code></pre></div>
+<p><strong>Properties</strong></p>
+<ul>
+<li>States must be decision-relevant, not necessarily exhaustive.</li>
+<li>Feasible decisions depend on the state.</li>
+<li>Rewards/costs are immediate.</li>
+<li>Future consequences are represented through post-decision states and transitions.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    A["Decision state S_k"] --&gt; B["Decision x"]
+    B --&gt; C["Reward/cost R(S_k,x)"]
+    B --&gt; D["Post-decision state S_k^x"]
+    D --&gt; E["Transition probabilities P"]
+    E --&gt; F["Next state S_{k+1}"]</code></pre>
+<p><strong>Worked example: pizza delivery MDP</strong></p>
+<p>Decision points:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>every 5 minutes or whenever an order arrives
+</span></code></pre></div>
+<p>State:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>time, driver routes/availability, open orders, locations, order times, travel-time information
+</span></code></pre></div>
+<p>Decision:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>assign drivers, dispatch, wait, update routes
+</span></code></pre></div>
+<p>Cost:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>delay + travel time + lateness penalty
+</span></code></pre></div>
+<p>Post-decision state:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>routes and assignments after the decision
+</span></code></pre></div>
+<p>Stochastic information:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>new orders, prep completion, travel-time realizations
+</span></code></pre></div>
+<p>Objective:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>minimize expected total delay and operating cost
+</span></code></pre></div>
+<h3 id="52-bellman-equation">5.2 Bellman Equation<a class="headerlink" href="#52-bellman-equation" title="Permanent link">&para;</a></h3>
+<p><strong>Intuition</strong></p>
+<p>The Bellman idea is "now plus later":</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>total value of decision = immediate reward/cost + future value
+</span></code></pre></div>
+<p>It prevents purely myopic decisions.</p>
+<p><strong>Formal definition</strong></p>
+<p>Reward maximization:</p>
+<div class="arithmatex">\[
+x = \arg\max_{x\in X(S_k)}
+\left[ R(S_k,x) + V(S_k^x) \right]
+\]</div>
+<p>Cost minimization:</p>
+<div class="arithmatex">\[
+x = \arg\min_{x\in X(S_k)}
+\left[ R(S_k,x) + V(S_k^x) \right]
+\]</div>
+<p>Post-decision value:</p>
+<div class="arithmatex">\[
+V(S_k^x)
+= \sum_{S_{k+1}} P(S_{k+1}\mid S_k,x)\,V(S_{k+1})
+\]</div>
+<p>Translation:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>The post-decision value is the probability-weighted value of possible next states.
+</span></code></pre></div>
+<pre class="mermaid"><code>flowchart TB
+    A["Current state S_k"] --&gt; B1["Decision A"]
+    A --&gt; B2["Decision B"]
+    B1 --&gt; C1["Immediate R + future V"]
+    B2 --&gt; C2["Immediate R + future V"]
+    C1 --&gt; D["Choose best total"]
+    C2 --&gt; D</code></pre>
+<p><strong>Worked example: accepting a request</strong></p>
+<p>Reward maximization:</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th style="text-align: right;">Immediate reward</th>
+<th style="text-align: right;">Future value</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accept</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td>Reject</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70</td>
+</tr>
+</tbody>
+</table>
+<p>Decision:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Reject, because 70 &gt; 60.
+</span></code></pre></div>
+<p>Interpretation:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Rejecting earns nothing now but preserves capacity for better future requests.
+</span></code></pre></div>
+<h3 id="53-exact-dynamic-programming">5.3 Exact Dynamic Programming<a class="headerlink" href="#53-exact-dynamic-programming" title="Permanent link">&para;</a></h3>
+<p><strong>Intuition</strong></p>
+<p>Exact dynamic programming solves an MDP by working backward from the end. It is powerful for small problems and impossible for many real ones.</p>
+<p><strong>Formal backward calculation</strong></p>
+<p>Terminal value:</p>
+<div class="arithmatex">\[
+V(S_K)=\text{terminal reward/cost}
+\]</div>
+<p>Backward step:</p>
+<div class="arithmatex">\[
+V(S_k)=\operatorname{best}_{x\in X(S_k)}
+\left[ R(S_k,x)+V(S_k^x) \right]
+\]</div>
+<p><strong>Properties</strong></p>
+<ul>
+<li>Exact if the full MDP is known and small.</li>
+<li>Requires enumerating states, decisions, and transitions.</li>
+<li>Gives a benchmark for small exam graphs.</li>
+<li>Breaks down under dimensionality.</li>
+</ul>
+<p><strong>Worked example: small minimization</strong></p>
+<p>Decision A:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>immediate cost = 5
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>future cost = 20
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>total = 25
+</span></code></pre></div>
+<p>Decision B:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>immediate cost = 12
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>future cost = 8
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>total = 20
+</span></code></pre></div>
+<p>Choose B because:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>20 &lt; 25
+</span></code></pre></div>
+<h3 id="54-curses-of-dimensionality">5.4 Curses of Dimensionality<a class="headerlink" href="#54-curses-of-dimensionality" title="Permanent link">&para;</a></h3>
+<p><strong>Intuition</strong></p>
+<p>The curse of dimensionality means that exact recursion grows too large.</p>
+<p>The course emphasizes three spaces:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>state space
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>decision space
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>information/transition space
+</span></code></pre></div>
+<p><strong>Formal explanation</strong></p>
+<p>Exact DP must evaluate:</p>
+<div class="arithmatex">\[
+\text{states }S_k
+\times
+\text{decisions }x\in X(S_k)
+\times
+\text{post-decision states }S_k^x
+\times
+\text{next states }S_{k+1}.
+\]</div>
+<p>If each part grows, total calculations can grow explosively.</p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>More resources create more states.</li>
+<li>More customers create more decisions.</li>
+<li>More random future outcomes create more transitions.</li>
+<li>Continuous time and locations make the problem harder.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    A["More customers"] --&gt; D["More states and decisions"]
+    B["More vehicles"] --&gt; D
+    C["More random futures"] --&gt; E["More transitions"]
+    D --&gt; F["Exact DP infeasible"]
+    E --&gt; F
+    F --&gt; G["Need ADP"]</code></pre>
+<p><strong>Worked example</strong></p>
+<p>Small classroom MDP:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>4 decision points, 12 states, 17 decisions, 16 transitions
+</span></code></pre></div>
+<p>Real delivery system:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>hundreds of vehicles, thousands of orders, continuous locations, random travel times
+</span></code></pre></div>
+<p>Conclusion:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>Exact DP is not a practical solution method for the real system.
+</span></code></pre></div>
+<h3 id="55-exam-template">5.5 Exam Template<a class="headerlink" href="#55-exam-template" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>An MDP model should define decision points, state S_k, feasible decisions x in X(S_k), immediate reward/cost R(S_k,x), post-decision state S_k^x, stochastic information omega_{k+1}, transition probabilities P, and the objective. Exact dynamic programming evaluates immediate reward/cost plus future value, but for realistic problems the state, decision, and information spaces become too large, motivating ADP.
+</span></code></pre></div>
+<h3 id="56-bellman-as-a-business-balance-sheet">5.6 Bellman as a Business Balance Sheet<a class="headerlink" href="#56-bellman-as-a-business-balance-sheet" title="Permanent link">&para;</a></h3>
+<p><strong>Intuition</strong></p>
+<p>The Bellman equation is easiest to understand as a balance sheet for a decision. Every decision has:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>current impact + future impact
+</span></code></pre></div>
+<p>A manager might be tempted to look only at current impact. DDM forces the manager to put the future impact on the same line.</p>
+<pre class="mermaid"><code>flowchart TB
+    S["State S_k"]:::state --&gt; D1["Decision A"]:::decision
+    S --&gt; D2["Decision B"]:::decision
+    D1 --&gt; A1["Immediate&lt;br/&gt;R(S_k,A)"]:::now
+    D1 --&gt; A2["Future&lt;br/&gt;V(S_k^A)"]:::future
+    D2 --&gt; B1["Immediate&lt;br/&gt;R(S_k,B)"]:::now
+    D2 --&gt; B2["Future&lt;br/&gt;V(S_k^B)"]:::future
+    A1 --&gt; TA["Total A"]:::total
+    A2 --&gt; TA
+    B1 --&gt; TB["Total B"]:::total
+    B2 --&gt; TB
+    TA --&gt; C["Choose best total"]:::choice
+    TB --&gt; C
+    classDef state fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a;
+    classDef decision fill:#ffedd5,stroke:#f97316,stroke-width:2px,color:#0f172a;
+    classDef now fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#0f172a;
+    classDef future fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#0f172a;
+    classDef total fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#0f172a;
+    classDef choice fill:#f8fafc,stroke:#334155,stroke-width:2px,color:#0f172a;</code></pre>
+<p><strong>Worked example: inventory with terminal penalty</strong></p>
+<p>An inventory manager decides whether to order <code>x = 0</code> or <code>x = 5</code> units before the final day. Ordering costs 2 per unit. If inventory is short at the end, shortage penalty is 8 per missing unit.</p>
+<p>Current inventory:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>S_k = 3 units
+</span></code></pre></div>
+<p>Demand tomorrow has two possibilities:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Demand</th>
+<th style="text-align: right;">Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+</tbody>
+</table>
+<p>Decision <code>x = 0</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>order cost = 0
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>shortage if demand 4 = 1 -&gt; penalty 8
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>shortage if demand 8 = 5 -&gt; penalty 40
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>expected terminal penalty = 0.5*8 + 0.5*40 = 24
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>total expected cost = 24
+</span></code></pre></div>
+<p>Decision <code>x = 5</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>order cost = 5*2 = 10
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>inventory after order = 8
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>shortage if demand 4 = 0
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>shortage if demand 8 = 0
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>total expected cost = 10
+</span></code></pre></div>
+<p>Decision:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>order 5 units because 10 &lt; 24
+</span></code></pre></div>
+<h3 id="57-slide-worked-example-parcel-replenishment-recursion">5.7 Slide Worked Example: Parcel Replenishment Recursion<a class="headerlink" href="#57-slide-worked-example-parcel-replenishment-recursion" title="Permanent link">&para;</a></h3>
+<p><strong>Mental model</strong></p>
+<p>The MDP recursion example in the slides is about a vehicle with limited fill level serving customers. After serving a customer, demand can be low or high. The vehicle may choose to go directly to the next customer or replenish at the depot. This is a small classroom version of a huge real routing problem.</p>
+<p><img alt="MDP recursion board" src="../../assets/diagrams/mdp-recursion-board.svg" /></p>
+<p><strong>Course components</strong></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Example content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decision point <code>k</code></td>
+<td>before visiting the next customer</td>
+</tr>
+<tr>
+<td>State <code>S_k</code></td>
+<td>current position and fill level</td>
+</tr>
+<tr>
+<td>Decision <code>x</code></td>
+<td>go next (<code>N</code>) or replenish at depot (<code>A</code>)</td>
+</tr>
+<tr>
+<td>Reward/cost <code>R(S_k,x)</code></td>
+<td>travel time or penalty</td>
+</tr>
+<tr>
+<td>Post-decision state <code>S_k^x</code></td>
+<td>position/fill after the chosen action before demand is realized</td>
+</tr>
+<tr>
+<td><code>omega_{k+1}</code></td>
+<td>customer demand realization</td>
+</tr>
+<tr>
+<td>Transition</td>
+<td>updated position and fill level</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Formal Bellman calculation</strong></p>
+<p>For minimization:</p>
+<div class="arithmatex">\[
+V(S_k)=\min_{x\in X(S_k)}\left[R(S_k,x)+V(S_k^x)\right].
+\]</div>
+<p>If demand has two equally likely outcomes after <code>S_k^x</code>, then:</p>
+<div class="arithmatex">\[
+V(S_k^x)=0.5V(S_{k+1}^{low})+0.5V(S_{k+1}^{high}).
+\]</div>
+<p><strong>Small numeric version</strong></p>
+<p>Suppose state <code>S_k=(position 1, fill 2)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th style="text-align: right;">Immediate travel cost</th>
+<th>Possible next values</th>
+<th style="text-align: right;">Expected future value</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N</td>
+<td style="text-align: right;">15</td>
+<td>40, 40</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td>A</td>
+<td style="text-align: right;">20</td>
+<td>27, 27</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">47</td>
+</tr>
+</tbody>
+</table>
+<p>Decision:</p>
+<div class="arithmatex">\[
+\arg\min\{55,47\}=A.
+\]</div>
+<p>Business interpretation: replenishing costs more immediately, but it protects the future enough to be better overall.</p>
+<h3 id="58-slide-numbers-why-exact-dp-breaks">5.8 Slide Numbers: Why Exact DP Breaks<a class="headerlink" href="#58-slide-numbers-why-exact-dp-breaks" title="Permanent link">&para;</a></h3>
+<p>The course example is intentionally tiny, yet already has many objects:</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th style="text-align: right;">Count in slide example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decision points</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>States</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Decisions</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>Post-decision states</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Transitions</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>Calculations</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
+<p>When the dimensions increase, the slide deck shows explosive growth: more demand options can create hundreds of states, more customers can create hundreds of thousands of states, and adding routing decisions can push the count into billions.</p>
+<p><strong>Exam translation</strong></p>
+<p>The curse of dimensionality is not only about many states. It also includes the decision space and the information/transition space. Exact recursion must handle all three.</p>
+<p><strong>Chapter source note</strong></p>
+<p>Course basis: DDM MDP slides, Bellman/value-function slides, tutorial MDP graph calculations. Textbook enrichment: Kochenderfer et al. on MDPs, value functions, and exact solution methods; Powell on the universal sequential-decision model. Use DDM post-decision notation in the exam.</p>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../04-dynamism/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 4. Dynamism">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                4. Dynamism
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../06-approximate-dynamic-programming/" class="md-footer__link md-footer__link--next" aria-label="Next: 6. Approximate Dynamic Programming">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                6. Approximate Dynamic Programming
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid.js"></script>
+      
+    
+  </body>
+</html>

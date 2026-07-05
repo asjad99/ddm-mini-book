@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
+  <title id="title">MDP recursion board</title>
+  <desc id="desc">A stylized Markov decision process recursion showing state, decision, post-decision state, random information, next state, and backward value calculation.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#475569"/>
+    </marker>
+    <style>
+      .h{font:800 25px Inter,Arial,sans-serif;fill:#0f172a}
+      .t{font:700 18px Inter,Arial,sans-serif;fill:#0f172a}
+      .s{font:500 15px Inter,Arial,sans-serif;fill:#475569}
+      .card{rx:22;filter:url(#shadow)}
+      .line{stroke:#475569;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      .back{stroke:#7c3aed;stroke-width:3;fill:none;marker-end:url(#arrow);stroke-dasharray:8 7}
+    </style>
+  </defs>
+  <rect width="1120" height="560" rx="28" fill="#f8fafc"/>
+  <text x="54" y="58" class="h">MDP recursion: choose now, average the future, work backward</text>
+  <rect x="64" y="138" width="170" height="118" class="card" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="110" y="183" class="t">State</text>
+  <text x="116" y="214" class="s">S_k</text>
+  <rect x="298" y="138" width="170" height="118" class="card" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+  <text x="334" y="183" class="t">Decision</text>
+  <text x="330" y="214" class="s">x in X(S_k)</text>
+  <rect x="532" y="138" width="170" height="118" class="card" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="554" y="183" class="t">Post-decision</text>
+  <text x="594" y="214" class="s">S_k^x</text>
+  <rect x="766" y="138" width="170" height="118" class="card" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="794" y="183" class="t">Random info</text>
+  <text x="808" y="214" class="s">omega_{k+1}</text>
+  <rect x="974" y="138" width="104" height="118" class="card" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="996" y="183" class="t">Next</text>
+  <text x="998" y="214" class="s">S_{k+1}</text>
+  <path d="M238 197 H290" class="line"/>
+  <path d="M472 197 H524" class="line"/>
+  <path d="M706 197 H758" class="line"/>
+  <path d="M940 197 H966" class="line"/>
+  <rect x="230" y="340" width="660" height="118" rx="24" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" filter="url(#shadow)"/>
+  <text x="282" y="383" class="t">Bellman calculation</text>
+  <text x="282" y="418" class="s">V(S_k) = best immediate R(S_k,x) + future V(S_k^x)</text>
+  <text x="282" y="444" class="s">V(S_k^x) = probability-weighted value of possible next states</text>
+  <path d="M1008 266 C930 344 778 376 892 399" class="back"/>
+  <path d="M526 399 C392 390 300 340 164 264" class="back"/>
+</svg>
