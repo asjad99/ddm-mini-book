@@ -1,0 +1,101 @@
+site_name: Dynamic Decision Making Mini-Book
+site_description: Business-friendly Dynamic Decision Making notes with DDM notation, examples, math, and diagrams.
+site_author: Asjad
+repo_url: ""
+
+theme:
+  name: material
+  language: en
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.tabs.link
+
+nav:
+  - Home: index.md
+  - Lectures:
+      - "1. Overview": lectures/01-overview.md
+      - "2. Information Modeling and Decision Making": lectures/02-information-modeling-and-decision-making.md
+      - "3. Stochasticity": lectures/03-stochasticity.md
+      - "4. Dynamism": lectures/04-dynamism.md
+      - "5. Stochastic and Dynamic Decision Problems": lectures/05-stochastic-and-dynamic-decision-problems.md
+      - "6. Approximate Dynamic Programming": lectures/06-approximate-dynamic-programming.md
+      - "7. Sampling Methods I": lectures/07-sampling-methods-i.md
+      - "8. Sampling Methods II": lectures/08-sampling-methods-ii.md
+      - "9. Supervised Learning": lectures/09-supervised-learning.md
+      - "10. Reinforcement Learning": lectures/10-reinforcement-learning.md
+      - "11. Combined Methods": lectures/11-combined-methods.md
+      - "12. Preparation for the Exam": lectures/12-preparation-for-the-exam.md
+  - Appendices:
+      - Extended Study Notes: appendices/extended-study-notes.md
+      - Worked Tutorial Bank: appendices/worked-tutorial-bank.md
+      - Formula Sheet: appendices/formula-sheet.md
+      - Source Map: appendices/source-map.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      title: On this page
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - https://unpkg.com/mermaid@10/dist/mermaid.min.js
+  - javascripts/mermaid.js
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/
+

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
+  <title id="title">Dynamic knapsack VFA learning</title>
+  <desc id="desc">A visual showing capacity decisions, post-decision states, observed value, and lookup-table updates for dynamic knapsack.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#475569"/>
+    </marker>
+    <style>
+      .h{font:800 25px Inter,Arial,sans-serif;fill:#0f172a}
+      .t{font:700 18px Inter,Arial,sans-serif;fill:#0f172a}
+      .s{font:500 14px Inter,Arial,sans-serif;fill:#475569}
+      .cell{font:700 15px Inter,Arial,sans-serif;fill:#0f172a}
+      .card{rx:22;filter:url(#shadow)}
+      .line{stroke:#475569;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1120" height="560" rx="28" fill="#f8fafc"/>
+  <text x="54" y="58" class="h">Dynamic knapsack: learning the future value of remaining capacity</text>
+  <rect x="70" y="125" width="220" height="140" class="card" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="104" y="168" class="t">Current offer</text>
+  <text x="104" y="200" class="s">Money = 2</text>
+  <text x="104" y="224" class="s">Space = 1</text>
+  <text x="104" y="248" class="s">Capacity = 5</text>
+  <rect x="374" y="125" width="220" height="140" class="card" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+  <text x="410" y="168" class="t">Decision x</text>
+  <text x="410" y="203" class="s">accept or reject</text>
+  <text x="410" y="232" class="s">creates S_k^x</text>
+  <rect x="690" y="125" width="330" height="290" class="card" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="732" y="168" class="t">Lookup table for V_hat(time, capacity)</text>
+  <rect x="748" y="198" width="210" height="150" rx="10" fill="#fff" stroke="#c4b5fd"/>
+  <line x1="748" y1="228" x2="958" y2="228" stroke="#c4b5fd"/>
+  <line x1="748" y1="258" x2="958" y2="258" stroke="#c4b5fd"/>
+  <line x1="748" y1="288" x2="958" y2="288" stroke="#c4b5fd"/>
+  <line x1="818" y1="198" x2="818" y2="348" stroke="#c4b5fd"/>
+  <line x1="888" y1="198" x2="888" y2="348" stroke="#c4b5fd"/>
+  <text x="766" y="219" class="cell">cap</text><text x="838" y="219" class="cell">t1</text><text x="908" y="219" class="cell">t2</text>
+  <text x="776" y="249" class="cell">5</text><text x="842" y="249" class="cell">4</text><text x="912" y="249" class="cell">6</text>
+  <text x="776" y="279" class="cell">4</text><text x="842" y="279" class="cell">2</text><text x="912" y="279" class="cell">5</text>
+  <text x="776" y="309" class="cell">1</text><text x="842" y="309" class="cell">1</text><text x="912" y="309" class="cell">1</text>
+  <text x="736" y="386" class="s">After simulation: update visited cells with observed future value.</text>
+  <path d="M300 195 H366" class="line"/>
+  <path d="M604 195 H682" class="line"/>
+  <path d="M846 426 C622 512 278 432 184 276" class="line"/>
+  <text x="318" y="480" class="s">Business intuition: empty capacity late in the day is less valuable than empty capacity before high-value offers may arrive.</text>
+</svg>
