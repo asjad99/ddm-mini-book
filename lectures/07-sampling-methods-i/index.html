@@ -1170,9 +1170,9 @@ E[F(x,\omega)]
 \]</div>
 <p>where:</p>
 <ul>
-<li><code>N</code> is the number of samples,</li>
-<li><code>omega^n</code> is sampled future <code>n</code>,</li>
-<li><code>F(x,omega^n)</code> is the performance of decision <code>x</code> in that future.</li>
+<li><span class="arithmatex">\(N\)</span> is the number of samples,</li>
+<li><span class="arithmatex">\(\omega^n\)</span> is sampled future <span class="arithmatex">\(n\)</span>,</li>
+<li><span class="arithmatex">\(F(x,\omega^n)\)</span> is the performance of decision <span class="arithmatex">\(x\)</span> in that future.</li>
 </ul>
 <p><strong>Properties</strong></p>
 <ul>
@@ -1250,11 +1250,11 @@ E[F]=\sum_i p_iF_i
 <p><strong>Intuition</strong></p>
 <p>Sampling requires an information model. You need a way to generate possible future demand, travel times, service times, or arrivals.</p>
 <p><strong>Formal process</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>omega^n ~ information model
-</span></code></pre></div>
+<div class="arithmatex">\[
+\omega^n \sim \text{information model}
+\]</div>
 <p>Translation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Sample future information from the assumed distribution or simulator.
-</span></code></pre></div>
+<p>Sample future information from the assumed distribution or simulator.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>If the information model is biased, the sampled futures will be biased.</li>
@@ -1264,25 +1264,25 @@ E[F]=\sum_i p_iF_i
 </ul>
 <p><strong>Worked example: ride-hailing spatial demand</strong></p>
 <p>Morning samples:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>more origins in suburbs
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>more destinations downtown
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>more origins in suburbs
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>more destinations downtown
 </span></code></pre></div>
 <p>Evening samples:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>more origins downtown
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>more destinations in suburbs or nightlife areas
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>more origins downtown
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>more destinations in suburbs or nightlife areas
 </span></code></pre></div>
 <p>Decision use:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>simulate request locations to evaluate vehicle repositioning policies.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>simulate request locations to evaluate vehicle repositioning policies.
 </span></code></pre></div>
 <h3 id="74-sample-size-and-error">7.4 Sample Size and Error<a class="headerlink" href="#74-sample-size-and-error" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
 <p>Sampling is like polling voters. A small sample gives a rough estimate. A larger sample is more stable but costs more.</p>
 <p><strong>Simple property</strong></p>
 <p>For many averages:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>typical sampling error shrinks roughly like 1 / sqrt(N)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>typical sampling error shrinks roughly like 1 / sqrt(N)
 </span></code></pre></div>
 <p>Translation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Using four times as many samples roughly halves random error.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Using four times as many samples roughly halves random error.
 </span></code></pre></div>
 <p><strong>Worked example</strong></p>
 <p>If 25 samples give a rough error of about 10 units, then 100 samples may give about:</p>
@@ -1290,7 +1290,7 @@ E[F]=\sum_i p_iF_i
 \frac{10}{\sqrt{100/25}}=\frac{10}{2}=5\text{ units}
 \]</div>
 <p><strong>Exam phrase</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Increasing the number of samples can improve estimate quality but increases computation time.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Increasing the number of samples can improve estimate quality but increases computation time.
 </span></code></pre></div>
 <h3 id="75-sampling-as-a-managerial-experiment">7.5 Sampling as a Managerial Experiment<a class="headerlink" href="#75-sampling-as-a-managerial-experiment" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
@@ -1341,7 +1341,7 @@ E[F]=\sum_i p_iF_i
 </tbody>
 </table>
 <p>Business interpretation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>RHO + CFA has the best average and looks more stable in this small sample.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>RHO + CFA has the best average and looks more stable in this small sample.
 </span></code></pre></div>
 <p><strong>Approach comparison</strong></p>
 <table>
@@ -1383,7 +1383,7 @@ E[F]=\sum_i p_iF_i
 <div class="arithmatex">\[
 \mathbb{E}[F(x,\omega)] \approx \frac{1}{N}\sum_{n=1}^{N}F(x,\omega^n).
 \]</div>
-<p><code>N</code> is the number of sampled scenarios. <code>omega^n</code> is scenario <code>n</code>.</p>
+<p><code>N</code> is the number of sampled scenarios. <span class="arithmatex">\(\omega^n\)</span> is scenario <code>n</code>.</p>
 <p><strong>Worked example: choosing a delivery route</strong></p>
 <table>
 <thead>
@@ -1437,7 +1437,7 @@ E[F]=\sum_i p_iF_i
 <thead>
 <tr>
 <th>Business system</th>
-<th>Sampled information <code>omega</code></th>
+<th>Sampled information <span class="arithmatex">\(\omega\)</span></th>
 <th>Decision supported</th>
 </tr>
 </thead>

@@ -1177,23 +1177,23 @@
 </tr>
 <tr>
 <td>action</td>
-<td>decision <code>x</code></td>
+<td>decision <span class="arithmatex">\(x\)</span></td>
 </tr>
 <tr>
 <td>reward</td>
-<td><code>R(S_k,x)</code></td>
+<td><span class="arithmatex">\(R(S_k,x)\)</span></td>
 </tr>
 <tr>
 <td>state</td>
-<td><code>S_k</code></td>
+<td><span class="arithmatex">\(S_k\)</span></td>
 </tr>
 <tr>
 <td>policy</td>
-<td><code>pi</code></td>
+<td><span class="arithmatex">\(\pi\)</span></td>
 </tr>
 <tr>
 <td>value</td>
-<td>future value <code>V(S_k^x)</code> or related estimate</td>
+<td>future value <span class="arithmatex">\(V(S_k^x)\)</span> or related estimate</td>
 </tr>
 </tbody>
 </table>
@@ -1205,12 +1205,14 @@
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Occasionally preserving the closest driver explores whether that improves future service.
 </span></code></pre></div>
 <p><strong>Formal epsilon idea</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>with probability 1 - epsilon: choose current best decision
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>with probability epsilon: try another feasible decision
-</span></code></pre></div>
+<div class="arithmatex">\[
+\begin{aligned}
+\Pr(\text{choose current best}) &amp;= 1-\epsilon,\\
+\Pr(\text{explore another feasible decision}) &amp;= \epsilon.
+\end{aligned}
+\]</div>
 <p>Translation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>epsilon controls how often the policy experiments.
-</span></code></pre></div>
+<p><span class="arithmatex">\(\epsilon\)</span> controls how often the policy experiments.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>Too little exploration can trap the system in bad habits.</li>
@@ -1228,7 +1230,7 @@
 \]</div>
 <p>where:</p>
 <ul>
-<li><code>alpha</code> is the learning rate,</li>
+<li><span class="arithmatex">\(\alpha\)</span> is the learning rate,</li>
 <li>the observed target is the new evidence.</li>
 </ul>
 <p><strong>DDM VFA version</strong></p>
@@ -1239,14 +1241,12 @@
 \]</div>
 <p><strong>Worked example</strong></p>
 <p>Old estimate:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>V_hat = 50
-</span></code></pre></div>
+<p><span class="arithmatex">\(\hat{V}=50\)</span>.</p>
 <p>Observed future value:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>70
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>70
 </span></code></pre></div>
 <p>Learning rate:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>alpha = 0.25
-</span></code></pre></div>
+<p><span class="arithmatex">\(\alpha=0.25\)</span>.</p>
 <p>Update:</p>
 <div class="arithmatex">\[
 \begin{aligned}
@@ -1297,13 +1297,15 @@
 = \text{estimated total value of choosing }x\text{ in }S_k
 \]</div>
 <p>Decision:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>choose x with best Q_hat(S_k,x)
-</span></code></pre></div>
+<p>Choose the feasible decision with the largest estimated action value:</p>
+<div class="arithmatex">\[
+x=\arg\max_{x\in X(S_k)}\hat{Q}(S_k,x).
+\]</div>
 <p>Q-learning idea:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>learn from the best estimated next decision
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>learn from the best estimated next decision
 </span></code></pre></div>
 <p>SARSA idea:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>learn from the next decision actually taken
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>learn from the next decision actually taken
 </span></code></pre></div>
 <p><strong>Properties</strong></p>
 <table>
@@ -1328,8 +1330,7 @@
 </tbody>
 </table>
 <p><strong>Exam phrase</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>RL methods are relevant because they learn value estimates or policies from experience. In DDM exam answers, however, the problem should still be modeled using S_k, x in X(S_k), R(S_k,x), S_k^x, omega_{k+1}, and the policy pi.
-</span></code></pre></div>
+<p>RL methods are relevant because they learn value estimates or policies from experience. In DDM exam answers, however, the problem should still be modeled using <span class="arithmatex">\(S_k\)</span>, <span class="arithmatex">\(x\in X(S_k)\)</span>, <span class="arithmatex">\(R(S_k,x)\)</span>, <span class="arithmatex">\(S_k^x\)</span>, <span class="arithmatex">\(\omega_{k+1}\)</span>, and the policy <span class="arithmatex">\(\pi\)</span>.</p>
 <h3 id="106-rl-as-learning-a-better-ddm-policy">10.6 RL as Learning a Better DDM Policy<a class="headerlink" href="#106-rl-as-learning-a-better-ddm-policy" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
 <p>In this course, RL should be understood as a learning layer on top of the DDM loop. The system tries decisions, observes rewards/costs, and updates future decisions.</p>
@@ -1344,13 +1345,16 @@
     classDef reward fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#0f172a;
     classDef learn fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#0f172a;</code></pre>
 <p><strong>Formal DDM-friendly action value</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Q_hat(S_k,x) = estimated total value of choosing decision x in state S_k
-</span></code></pre></div>
+<div class="arithmatex">\[
+\hat{Q}(S_k,x)
+= \text{estimated total value of choosing decision }x\text{ in state }S_k.
+\]</div>
 <p>Decision rule:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>choose x with best Q_hat(S_k,x)
-</span></code></pre></div>
+<div class="arithmatex">\[
+x=\arg\max_{x\in X(S_k)}\hat{Q}(S_k,x).
+\]</div>
 <p>Translation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Instead of valuing only the state, this values each possible decision in the state.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Instead of valuing only the state, this values each possible decision in the state.
 </span></code></pre></div>
 <p><strong>Worked example: learning whether to wait</strong></p>
 <p>A dispatcher can send a driver immediately or wait 5 minutes for possible batching.</p>
@@ -1387,11 +1391,11 @@
 </tbody>
 </table>
 <p>Learned policy:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>if low demand: send now
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>if high demand: wait
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>if low demand: send now
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>if high demand: wait
 </span></code></pre></div>
 <p>Business interpretation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>The value of waiting depends on the state.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>The value of waiting depends on the state.
 </span></code></pre></div>
 <p><strong>Approach comparison</strong></p>
 <table>
@@ -1448,27 +1452,27 @@
 </tr>
 <tr>
 <td>state</td>
-<td><code>S_k</code></td>
+<td><span class="arithmatex">\(S_k\)</span></td>
 </tr>
 <tr>
 <td>action</td>
-<td><code>x in X(S_k)</code></td>
+<td><span class="arithmatex">\(x\in X(S_k)\)</span></td>
 </tr>
 <tr>
 <td>reward</td>
-<td><code>R(S_k,x)</code></td>
+<td><span class="arithmatex">\(R(S_k,x)\)</span></td>
 </tr>
 <tr>
 <td>transition</td>
-<td><code>omega_{k+1}</code> and <code>S_{k+1}</code></td>
+<td><span class="arithmatex">\(\omega_{k+1}\)</span> and <span class="arithmatex">\(S_{k+1}\)</span></td>
 </tr>
 <tr>
 <td>value estimate</td>
-<td><code>V_hat(S_k^x)</code> or action-value estimate</td>
+<td><span class="arithmatex">\(\hat{V}(S_k^x)\)</span> or action-value estimate</td>
 </tr>
 <tr>
 <td>policy</td>
-<td><code>pi</code></td>
+<td><span class="arithmatex">\(\pi\)</span></td>
 </tr>
 </tbody>
 </table>

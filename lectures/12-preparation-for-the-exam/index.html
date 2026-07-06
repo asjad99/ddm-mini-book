@@ -1221,53 +1221,54 @@
 <h1 id="12-preparation-for-the-exam">12. Preparation for the Exam<a class="headerlink" href="#12-preparation-for-the-exam" title="Permanent link">&para;</a></h1>
 <h3 id="121-the-master-modeling-template">12.1 The Master Modeling Template<a class="headerlink" href="#121-the-master-modeling-template" title="Permanent link">&para;</a></h3>
 <p>Use this template for almost every modeling question:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Objective:
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Decision points:
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>State S_k:
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Feasible decisions x in X(S_k):
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Immediate reward/cost R(S_k,x):
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Post-decision state S_k^x:
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Stochastic information omega_{k+1}:
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>Transition probabilities or transition function:
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>Policy:
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>Why exact DP is or is not feasible:
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Suitable ADP method:
-</span></code></pre></div>
+<ul>
+<li>Objective.</li>
+<li>Decision points <span class="arithmatex">\(k=0,1,\ldots,K\)</span>.</li>
+<li>State <span class="arithmatex">\(S_k\)</span>.</li>
+<li>Feasible decisions <span class="arithmatex">\(x\in X(S_k)\)</span>.</li>
+<li>Immediate reward/cost <span class="arithmatex">\(R(S_k,x)\)</span>.</li>
+<li>Post-decision state <span class="arithmatex">\(S_k^x\)</span>.</li>
+<li>Stochastic information <span class="arithmatex">\(\omega_{k+1}\)</span>.</li>
+<li>Transition probabilities <span class="arithmatex">\(P(S_{k+1}\mid S_k,x)\)</span> or transition function <span class="arithmatex">\(S_{k+1}=S^M(S_k,x,\omega_{k+1})\)</span>.</li>
+<li>Policy <span class="arithmatex">\(\pi\)</span>.</li>
+<li>Why exact DP is or is not feasible.</li>
+<li>Suitable ADP method.</li>
+</ul>
 <h3 id="122-high-value-exam-answers">12.2 High-Value Exam Answers<a class="headerlink" href="#122-high-value-exam-answers" title="Permanent link">&para;</a></h3>
 <p><strong>Dynamic problem</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>The problem is dynamic because the decision maker makes repeated decisions over time and later decisions can react to new information. The solution is a policy rather than a fixed plan.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>The problem is dynamic because the decision maker makes repeated decisions over time and later decisions can react to new information. The solution is a policy rather than a fixed plan.
 </span></code></pre></div>
 <p><strong>Stochastic problem</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>The problem is stochastic because some relevant information, such as demand, travel time, service time, or resource availability, is unknown when the decision is made and must be modeled with probabilities, distributions, or scenarios.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>The problem is stochastic because some relevant information, such as demand, travel time, service time, or resource availability, is unknown when the decision is made and must be modeled with probabilities, distributions, or scenarios.
 </span></code></pre></div>
 <p><strong>Post-decision state</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>The post-decision state S_k^x separates the deterministic effect of the decision from the stochastic information that arrives afterward.
-</span></code></pre></div>
+<p>The post-decision state <span class="arithmatex">\(S_k^x\)</span> separates the deterministic effect of the decision from the stochastic information that arrives afterward.</p>
 <p><strong>ADP</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ADP is needed because exact dynamic programming is infeasible when the state, decision, and information spaces become large. ADP constructs approximate policies such as PFA, RHO, CFA, look-ahead, and VFA.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ADP is needed because exact dynamic programming is infeasible when the state, decision, and information spaces become large. ADP constructs approximate policies such as PFA, RHO, CFA, look-ahead, and VFA.
 </span></code></pre></div>
 <h3 id="123-calculation-checklist">12.3 Calculation Checklist<a class="headerlink" href="#123-calculation-checklist" title="Permanent link">&para;</a></h3>
 <p>For Bellman/MDP graph questions:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>1. Identify minimization or maximization.
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>2. Start at terminal values.
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>3. At stochastic transitions, compute probability-weighted averages.
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>4. At decision states, choose min or max.
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>5. Write values for states and post-decision states.
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>6. Highlight the policy.
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>7. Report initial expected value.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>1. Identify minimization or maximization.
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>2. Start at terminal values.
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>3. At stochastic transitions, compute probability-weighted averages.
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>4. At decision states, choose min or max.
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>5. Write values for states and post-decision states.
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>6. Highlight the policy.
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>7. Report initial expected value.
 </span></code></pre></div>
 <p>For RHO:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>1. Choose decisions based on immediate/current cost.
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>2. Fix the RHO policy.
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>3. Still calculate total expected value under that policy.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>1. Choose decisions based on immediate/current cost.
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>2. Fix the RHO policy.
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>3. Still calculate total expected value under that policy.
 </span></code></pre></div>
 <p>For VFA:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>1. Identify each post-decision state.
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>2. Find its aggregation/features.
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>3. Look up or calculate V_hat.
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>4. Add immediate R(S_k,x).
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>5. Choose best total.
-</span></code></pre></div>
+<ol>
+<li>Identify each post-decision state <span class="arithmatex">\(S_k^x\)</span>.</li>
+<li>Find its aggregation or features, such as <span class="arithmatex">\(A(S_k^x)\)</span>.</li>
+<li>Look up or calculate <span class="arithmatex">\(\hat{V}(S_k^x)\)</span>.</li>
+<li>Add immediate <span class="arithmatex">\(R(S_k,x)\)</span>.</li>
+<li>Choose the best total.</li>
+</ol>
 <h3 id="124-common-mistakes">12.4 Common Mistakes<a class="headerlink" href="#124-common-mistakes" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -1283,7 +1284,7 @@
 </tr>
 <tr>
 <td>Future unknown demand is in the state</td>
-<td>Put it in <code>omega_{k+1}</code></td>
+<td>Put it in <span class="arithmatex">\(\omega_{k+1}\)</span></td>
 </tr>
 <tr>
 <td>One fixed route is called a policy</td>
@@ -1295,7 +1296,7 @@
 </tr>
 <tr>
 <td>VFA is treated as exact</td>
-<td>Say <code>V_hat</code> is an estimate</td>
+<td>Say <span class="arithmatex">\(\hat{V}\)</span> is an estimate</td>
 </tr>
 <tr>
 <td>Sampling is treated as exact</td>
@@ -1312,17 +1313,18 @@
 </tbody>
 </table>
 <h3 id="125-final-cram-sheet">12.5 Final Cram Sheet<a class="headerlink" href="#125-final-cram-sheet" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>DDM = sequential decisions + new information + future consequences.
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Policy = rule mapping states to decisions.
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>State S_k = decision-relevant information before decision.
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Post-decision state S_k^x = after decision, before new randomness.
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>Bellman = immediate reward/cost + future value.
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>ADP = approximate policies when exact DP is too large.
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>Sampling = approximate uncertain futures.
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>Supervised learning = prediction for information models.
-</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>RL = learning values/policies from experience.
-</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>Combined methods = practical mixtures of prediction, optimization, simulation, and learning.
-</span></code></pre></div>
+<ul>
+<li>DDM = sequential decisions + new information + future consequences.</li>
+<li>Policy <span class="arithmatex">\(\pi\)</span> = rule mapping states to decisions.</li>
+<li>State <span class="arithmatex">\(S_k\)</span> = decision-relevant information before decision.</li>
+<li>Post-decision state <span class="arithmatex">\(S_k^x\)</span> = after decision, before new randomness.</li>
+<li>Bellman = immediate <span class="arithmatex">\(R(S_k,x)\)</span> + future value <span class="arithmatex">\(V(S_k^x)\)</span>.</li>
+<li>ADP = approximate policies when exact DP is too large.</li>
+<li>Sampling = approximate uncertain futures.</li>
+<li>Supervised learning = prediction for information models.</li>
+<li>RL = learning values/policies from experience.</li>
+<li>Combined methods = practical mixtures of prediction, optimization, simulation, and learning.</li>
+</ul>
 <h3 id="126-exam-strategy-diagram">12.6 Exam Strategy Diagram<a class="headerlink" href="#126-exam-strategy-diagram" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart TB
     A["Read the question"]:::start --&gt; B{"Modeling or calculation?"}:::question
@@ -1343,15 +1345,15 @@
     classDef answer fill:#f8fafc,stroke:#334155,stroke-width:2px,color:#0f172a;</code></pre>
 <h3 id="127-high-scoring-compare-methods-template">12.7 High-Scoring Compare-Methods Template<a class="headerlink" href="#127-high-scoring-compare-methods-template" title="Permanent link">&para;</a></h3>
 <p>Use this pattern whenever comparing PFA, RHO, CFA, look-ahead, and VFA:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Method:
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>What it approximates:
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>How it makes a decision:
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>Main merit:
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>Main drawback:
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>Best use case:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Method:
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>What it approximates:
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>How it makes a decision:
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>Main merit:
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>Main drawback:
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>Best use case:
 </span></code></pre></div>
 <p>Example:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>CFA approximates future consequences by modifying the immediate cost or constraints. It can preserve future flexibility without explicitly solving the full MDP. It is useful when a known myopic behavior can be corrected with a penalty or buffer, but the penalty must be tuned and may not capture all future uncertainty.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>CFA approximates future consequences by modifying the immediate cost or constraints. It can preserve future flexibility without explicitly solving the full MDP. It is useful when a known myopic behavior can be corrected with a penalty or buffer, but the penalty must be tuned and may not capture all future uncertainty.
 </span></code></pre></div>
 <h3 id="127-course-style-calculation-checklist">12.7 Course-Style Calculation Checklist<a class="headerlink" href="#127-course-style-calculation-checklist" title="Permanent link">&para;</a></h3>
 <p><strong>MDP graph calculation</strong></p>
@@ -1374,53 +1376,39 @@ V(S_k)=\min_{x\in X(S_k)}\left[R(S_k,x)+V(S_k^x)\right].
 <p>For maximization, replace <code>min</code> by <code>max</code>.</p>
 <h3 id="128-exam-answer-templates-from-tutorials">12.8 Exam Answer Templates From Tutorials<a class="headerlink" href="#128-exam-answer-templates-from-tutorials" title="Permanent link">&para;</a></h3>
 <p><strong>Pizza delivery modeling answer</strong></p>
-<p>State <code>S_k</code> should include current time, driver routes/availability, and open orders with locations, order times, and pizza quantities. Decision <code>x</code> is whether to dispatch drivers and which orders to assign. Post-decision state <code>S_k^x</code> updates driver routes and availability after the assignment. Stochastic information <code>omega_{k+1}</code> includes new orders, travel times, and preparation completion. The objective is to minimize expected delay, travel cost, and lateness penalties.</p>
+<p>State <span class="arithmatex">\(S_k\)</span> should include current time, driver routes/availability, and open orders with locations, order times, and pizza quantities. Decision <span class="arithmatex">\(x\)</span> is whether to dispatch drivers and which orders to assign. Post-decision state <span class="arithmatex">\(S_k^x\)</span> updates driver routes and availability after the assignment. Stochastic information <span class="arithmatex">\(\omega_{k+1}\)</span> includes new orders, travel times, and preparation completion. The objective is to minimize expected delay, travel cost, and lateness penalties.</p>
 <p><strong>Trucks &amp; Barges modeling answer</strong></p>
-<p>Decision points are days. State <code>S_k</code> includes day, containers currently in the yard, destinations, due dates, and relevant known future containers. Decisions include shipping by truck, barge, train, or holding. Costs include transport, setup, lateness, and clean-up. Post-decision state is the yard after shipments. Stochastic information includes new arrivals and uncertain final clean-up costs. Objective: minimize expected total cost.</p>
+<p>Decision points are days. State <span class="arithmatex">\(S_k\)</span> includes day, containers currently in the yard, destinations, due dates, and relevant known future containers. Decisions include shipping by truck, barge, train, or holding. Costs include transport, setup, lateness, and clean-up. Post-decision state is the yard after shipments. Stochastic information includes new arrivals and uncertain final clean-up costs. Objective: minimize expected total cost.</p>
 <p><strong>Dynamic knapsack policy answer</strong></p>
-<p>A PFA may accept an offer if money divided by space exceeds a threshold. A CFA may reserve capacity for future decision points. A look-ahead method samples future offers and implements only the current decision. A VFA estimates <code>V_hat(t,b)</code>, the value of having capacity <code>b</code> at time <code>t</code>.</p>
+<p>A PFA may accept an offer if money divided by space exceeds a threshold. A CFA may reserve capacity for future decision points. A look-ahead method samples future offers and implements only the current decision. A VFA estimates <span class="arithmatex">\(\hat{V}(t,b)\)</span>, the value of having capacity <span class="arithmatex">\(b\)</span> at time <span class="arithmatex">\(t\)</span>.</p>
 <p><strong>Common exam traps</strong></p>
 <ul>
 <li>Forgetting the post-decision state.</li>
 <li>Using future requests inside the current state before they are revealed.</li>
 <li>Mixing minimization and maximization signs.</li>
 <li>Calling a forecast a decision.</li>
-<li>Saying RHO is future-aware without explaining that standard RHO uses <code>V=0</code> unless enriched.</li>
+<li>Saying RHO is future-aware without explaining that standard RHO uses <span class="arithmatex">\(V=0\)</span> unless enriched.</li>
 <li>Giving a generic RL formula when the question asks for DDM notation.</li>
 </ul>
 <p><strong>Chapter source note</strong></p>
 <p>Course basis: DDM exam/tutorial questions on modeling, MDP graph calculation, RHO, and VFA. Textbook enrichment: Kochenderfer et al. on validation and policy comparison; Powell on policy classes and modeling frameworks. Exam answers should be concise but component-complete.</p>
 <h3 id="128-worked-exam-mini-answer">12.8 Worked Exam Mini-Answer<a class="headerlink" href="#128-worked-exam-mini-answer" title="Permanent link">&para;</a></h3>
 <p><strong>Question</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>A same-day delivery company receives orders throughout the day. Drivers have limited capacity and travel times are uncertain. Explain why this is a stochastic dynamic decision problem and suggest an ADP method.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>A same-day delivery company receives orders throughout the day. Drivers have limited capacity and travel times are uncertain. Explain why this is a stochastic dynamic decision problem and suggest an ADP method.
 </span></code></pre></div>
 <p><strong>Formal answer structure</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Decision points:
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>  k = each order arrival or replanning time
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>State S_k:
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>  current time, driver locations, driver capacities, open orders, travel-time information
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>Decision x in X(S_k):
-</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>  accept/reject orders, assign drivers, dispatch, wait, or reroute
-</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>
-</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>Immediate cost R(S_k,x):
-</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>  travel cost, lateness penalty, rejection penalty, service cost
-</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>
-</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>Post-decision state S_k^x:
-</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>  driver routes/capacities and order list after the decision
-</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>
-</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>Stochastic information omega_{k+1}:
-</span><span id="__span-12-17"><a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>  new orders, travel-time realizations, cancellations, service times
-</span><span id="__span-12-18"><a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>
-</span><span id="__span-12-19"><a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>Objective:
-</span><span id="__span-12-20"><a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>  minimize expected total cost or maximize expected service/profit
-</span></code></pre></div>
+<ul>
+<li>Decision points: <span class="arithmatex">\(k=\)</span> each order arrival or replanning time.</li>
+<li>State <span class="arithmatex">\(S_k\)</span>: current time, driver locations, driver capacities, open orders, travel-time information.</li>
+<li>Decision <span class="arithmatex">\(x\in X(S_k)\)</span>: accept/reject orders, assign drivers, dispatch, wait, or reroute.</li>
+<li>Immediate cost <span class="arithmatex">\(R(S_k,x)\)</span>: travel cost, lateness penalty, rejection penalty, service cost.</li>
+<li>Post-decision state <span class="arithmatex">\(S_k^x\)</span>: driver routes/capacities and order list after the decision.</li>
+<li>Stochastic information <span class="arithmatex">\(\omega_{k+1}\)</span>: new orders, travel-time realizations, cancellations, service times.</li>
+<li>Objective: minimize expected total cost or maximize expected service/profit.</li>
+</ul>
 <p><strong>Worked response</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>The problem is dynamic because decisions are made repeatedly during the day and each decision changes future driver availability and capacity. It is stochastic because future orders and travel times are unknown when the current decision is made. A suitable model is an MDP with state S_k containing time, driver locations, capacities, and open orders; feasible decisions x in X(S_k) such as assignment, dispatching, waiting, or rejection; immediate cost R(S_k,x); post-decision state S_k^x; stochastic information omega_{k+1}; and an expected total-cost objective.
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>Exact dynamic programming is infeasible because the state, decision, and information spaces are large. A practical ADP approach is RHO with CFA: solve the current assignment/routing problem, but add penalties for using scarce flexible drivers or overcommitting capacity. If simulation is available, look-ahead or VFA can further improve anticipation of future demand.
-</span></code></pre></div>
+<p>The problem is dynamic because decisions are made repeatedly during the day and each decision changes future driver availability and capacity. It is stochastic because future orders and travel times are unknown when the current decision is made. A suitable model is an MDP with state <span class="arithmatex">\(S_k\)</span> containing time, driver locations, capacities, and open orders; feasible decisions <span class="arithmatex">\(x\in X(S_k)\)</span> such as assignment, dispatching, waiting, or rejection; immediate cost <span class="arithmatex">\(R(S_k,x)\)</span>; post-decision state <span class="arithmatex">\(S_k^x\)</span>; stochastic information <span class="arithmatex">\(\omega_{k+1}\)</span>; and an expected total-cost objective.</p>
+<p>Exact dynamic programming is infeasible because the state, decision, and information spaces are large. A practical ADP approach is RHO with CFA: solve the current assignment/routing problem, but add penalties for using scarce flexible drivers or overcommitting capacity. If simulation is available, look-ahead or VFA can further improve anticipation of future demand.</p>
 <p><strong>Properties of a high-scoring answer</strong></p>
 <ul>
 <li>It explicitly says why the problem is dynamic.</li>

@@ -2029,15 +2029,15 @@
 <p><strong>Intuition</strong></p>
 <p>In static business analysis, we often ask whether a decision is good immediately. In DDM, a decision is good if it leads to good total performance over time. This is why "closest driver" or "cheapest shipment" can be bad. They may damage future flexibility.</p>
 <p><strong>Formal definition</strong></p>
-<p>For a policy <code>pi</code>, total performance over a finite horizon is:</p>
+<p>For a policy <span class="arithmatex">\(\pi\)</span>, total performance over a finite horizon is:</p>
 <div class="arithmatex">\[
 \operatorname{Total}(\pi)
 = E\left[\sum_{k=0}^{K}R(S_k,X^\pi(S_k))\right]
 \]</div>
 <p>where:</p>
 <ul>
-<li><code>X^pi(S_k)</code> means the decision selected by policy <code>pi</code> in state <code>S_k</code>,</li>
-<li><code>E[...]</code> averages over random future information.</li>
+<li><span class="arithmatex">\(X^\pi(S_k)\)</span> means the decision selected by policy <span class="arithmatex">\(\pi\)</span> in state <span class="arithmatex">\(S_k\)</span>,</li>
+<li><span class="arithmatex">\(\mathbb{E}[\cdot]\)</span> averages over random future information.</li>
 </ul>
 <p>Translation:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Judge the rule by total expected performance, not by one decision.
@@ -2085,8 +2085,9 @@
 <li>automatically choose actions.</li>
 </ul>
 <p><strong>Formal structure</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>data -&gt; state S_k -&gt; policy pi -&gt; decision recommendation x
-</span></code></pre></div>
+<div class="arithmatex">\[
+\text{data}\rightarrow S_k\rightarrow \pi(S_k)\rightarrow x
+\]</div>
 <p><strong>Properties</strong></p>
 <ul>
 <li>Human-in-the-loop systems need interpretability.</li>
@@ -2099,19 +2100,19 @@
 <p>Information is valuable only if it can change a decision. A perfect traffic forecast is useful if route choice depends on traffic. It is less useful if there is only one feasible route.</p>
 <p><strong>Formal idea</strong></p>
 <p>Expected value with information:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>best expected performance after observing information
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>best expected performance after observing information
 </span></code></pre></div>
 <p>Expected value without information:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>best expected performance before observing information
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>best expected performance before observing information
 </span></code></pre></div>
 <p>Value of information:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>VOI = performance with information - performance without information
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>VOI = performance with information - performance without information
 </span></code></pre></div>
 <p>For cost minimization:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>VOI = cost without information - cost with information
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>VOI = cost without information - cost with information
 </span></code></pre></div>
 <p>Translation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Information is valuable when it improves the decision.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Information is valuable when it improves the decision.
 </span></code></pre></div>
 <p><strong>Properties</strong></p>
 <ul>
@@ -2121,23 +2122,25 @@
 </ul>
 <p><strong>Worked example</strong></p>
 <p>Without a traffic forecast, expected route cost is:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Route A expected cost = 30
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Route B expected cost = 32
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>choose A
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Route A expected cost = 30
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>Route B expected cost = 32
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>choose A
 </span></code></pre></div>
 <p>With a traffic forecast, the company chooses A on clear days and B on congested days. Average cost becomes 24.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>VOI = 30 - 24 = 6 cost units
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>VOI = 30 - 24 = 6 cost units
 </span></code></pre></div>
 <h4 id="subtopic-modeling-granularity">Subtopic: modeling granularity<a class="headerlink" href="#subtopic-modeling-granularity" title="Permanent link">&para;</a></h4>
 <p><strong>Intuition</strong></p>
 <p>Granularity means how detailed the model is. A city can be modeled by exact GPS coordinates, street segments, or zones. More detail is not always better.</p>
 <p><strong>Formal representation</strong></p>
 <p>Fine state:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>S_k = exact vehicle coordinates, exact customer coordinates, exact routes
-</span></code></pre></div>
+<div class="arithmatex">\[
+S_k=(\text{exact vehicle coordinates},\ \text{exact customer coordinates},\ \text{exact routes})
+\]</div>
 <p>Aggregated state:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>S_k = number of vehicles by zone, number of requests by zone, time period
-</span></code></pre></div>
+<div class="arithmatex">\[
+S_k=(\text{vehicles by zone},\ \text{requests by zone},\ \text{time period})
+\]</div>
 <p><strong>Properties</strong></p>
 <table>
 <thead>
@@ -2166,7 +2169,7 @@
 </tbody>
 </table>
 <p><strong>Exam phrase</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>The state should include decision-relevant information, but excessive detail may worsen the curse of dimensionality.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>The state should include decision-relevant information, but excessive detail may worsen the curse of dimensionality.
 </span></code></pre></div>
 <h3 id="133-lecture-3-deep-dive-stochasticity">13.3 Lecture 3 Deep Dive: Stochasticity<a class="headerlink" href="#133-lecture-3-deep-dive-stochasticity" title="Permanent link">&para;</a></h3>
 <h4 id="subtopic-conditional-probability-for-business-forecasts">Subtopic: conditional probability for business forecasts<a class="headerlink" href="#subtopic-conditional-probability-for-business-forecasts" title="Permanent link">&para;</a></h4>
@@ -2174,13 +2177,13 @@
 <p>Uncertainty often depends on context. Demand at 8 AM differs from demand at 11 PM. Travel time in rain differs from travel time in clear weather.</p>
 <p><strong>Formal definition</strong></p>
 <p>Conditional probability:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>P(A | B)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>P(A | B)
 </span></code></pre></div>
 <p>means:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>probability that A happens given that B is known
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>probability that A happens given that B is known
 </span></code></pre></div>
 <p>Example:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>P(high demand | Friday evening)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>P(high demand | Friday evening)
 </span></code></pre></div>
 <p><strong>Properties</strong></p>
 <ul>
@@ -2190,44 +2193,45 @@
 </ul>
 <p><strong>Worked example</strong></p>
 <p>Suppose:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>P(high demand) = 0.3
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>P(high demand | rain) = 0.6
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>P(high demand) = 0.3
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>P(high demand | rain) = 0.6
 </span></code></pre></div>
 <p>If rain is observed, the model should use 0.6, not 0.3.</p>
 <p>Decision effect:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>more vehicles should be positioned near high-demand zones when rain is observed
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>more vehicles should be positioned near high-demand zones when rain is observed
 </span></code></pre></div>
 <h4 id="subtopic-random-variables-in-notation">Subtopic: random variables in notation<a class="headerlink" href="#subtopic-random-variables-in-notation" title="Permanent link">&para;</a></h4>
 <p><strong>Intuition</strong></p>
 <p>A random variable is a name for an uncertain number. It could be demand, travel time, service time, or cost.</p>
 <p><strong>Formal definition</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>D = random demand
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>T = random travel time
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>C = random cost
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>D = random demand
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>T = random travel time
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>C = random cost
 </span></code></pre></div>
 <p>Realization:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>D = 12
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>D = 12
 </span></code></pre></div>
 <p>means demand turned out to be 12.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>Before observation, use uppercase or descriptive random notation.</li>
 <li>After observation, use realized value.</li>
-<li>In DDM, <code>omega_{k+1}</code> can contain several random variables at once.</li>
+<li>In DDM, <span class="arithmatex">\(\omega_{k+1}\)</span> can contain several random variables at once.</li>
 </ul>
 <p><strong>Worked example</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>omega_{k+1} = (new orders, travel-time realizations, driver availability changes)
-</span></code></pre></div>
-<p>This single symbol represents all new exogenous information after decision <code>k</code>.</p>
+<div class="arithmatex">\[
+\omega_{k+1}=(\text{new orders},\ \text{travel-time realizations},\ \text{driver availability changes})
+\]</div>
+<p>This single symbol represents all new exogenous information after decision <span class="arithmatex">\(k\)</span>.</p>
 <h3 id="134-lecture-4-deep-dive-dynamism">13.4 Lecture 4 Deep Dive: Dynamism<a class="headerlink" href="#134-lecture-4-deep-dive-dynamism" title="Permanent link">&para;</a></h3>
 <h4 id="subtopic-event-based-vs-time-based-decision-points">Subtopic: event-based vs time-based decision points<a class="headerlink" href="#subtopic-event-based-vs-time-based-decision-points" title="Permanent link">&para;</a></h4>
 <p><strong>Intuition</strong></p>
 <p>Decision points can happen at fixed times or when events occur.</p>
 <p>Time-based:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>decide every 5 minutes
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>decide every 5 minutes
 </span></code></pre></div>
 <p>Event-based:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>decide whenever a new customer request arrives
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>decide whenever a new customer request arrives
 </span></code></pre></div>
 <p><strong>Formal notation</strong></p>
 <p>Time-based:</p>
@@ -2235,7 +2239,7 @@
 k=0,1,\ldots,K
 \]</div>
 <p>Event-based:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>k increments when a decision-relevant event occurs
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>k increments when a decision-relevant event occurs
 </span></code></pre></div>
 <p><strong>Properties</strong></p>
 <table>
@@ -2266,18 +2270,19 @@ k=0,1,\ldots,K
 </table>
 <p><strong>Worked example</strong></p>
 <p>Meal delivery may use hybrid decision points:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>reoptimize every 5 minutes
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>also reoptimize immediately if a high-priority order arrives
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>reoptimize every 5 minutes
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>also reoptimize immediately if a high-priority order arrives
 </span></code></pre></div>
 <h4 id="subtopic-commitment-and-flexibility">Subtopic: commitment and flexibility<a class="headerlink" href="#subtopic-commitment-and-flexibility" title="Permanent link">&para;</a></h4>
 <p><strong>Intuition</strong></p>
 <p>Dynamic decisions differ in how much they commit the future. Some decisions are reversible. Others are not.</p>
 <p><strong>Formal idea</strong></p>
-<p>If decision <code>x</code> changes the feasible set later:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>X(S_{k+1}) depends on x
-</span></code></pre></div>
+<p>If decision <span class="arithmatex">\(x\)</span> changes the feasible set later:</p>
+<div class="arithmatex">\[
+X(S_{k+1})\ \text{depends on }x.
+\]</div>
 <p>Translation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>What you can do tomorrow depends on what you choose today.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>What you can do tomorrow depends on what you choose today.
 </span></code></pre></div>
 <p><strong>Properties</strong></p>
 <ul>
@@ -2292,10 +2297,10 @@ k=0,1,\ldots,K
 <p><strong>Intuition</strong></p>
 <p>There are two ways to describe movement from one state to the next.</p>
 <p>Transition function:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>Tell me exactly how the next state is computed.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>Tell me exactly how the next state is computed.
 </span></code></pre></div>
 <p>Transition probabilities:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>Tell me the probability of each possible next state.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>Tell me the probability of each possible next state.
 </span></code></pre></div>
 <p><strong>Formal definitions</strong></p>
 <p>Transition function:</p>
@@ -2314,11 +2319,14 @@ P(S_{k+1}\mid S_k,x)
 </ul>
 <p><strong>Worked example</strong></p>
 <p>Inventory:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>S_k = current inventory
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>x = order quantity
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>D_{k+1} = random demand
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>S_{k+1} = S_k + x - D_{k+1}
-</span></code></pre></div>
+<div class="arithmatex">\[
+\begin{aligned}
+S_k &amp;= \text{current inventory},\\
+x &amp;= \text{order quantity},\\
+D_{k+1} &amp;= \text{random demand},\\
+S_{k+1} &amp;= S_k+x-D_{k+1}.
+\end{aligned}
+\]</div>
 <p>If inventory cannot be negative:</p>
 <div class="arithmatex">\[
 S_{k+1}=\max\{S_k+x-D_{k+1},0\}
@@ -2327,7 +2335,7 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 <p><strong>Intuition</strong></p>
 <p>A finite-horizon problem has a clear end, such as the end of the day or five work days. The DDM course often uses finite horizons.</p>
 <p><strong>Formal finite horizon</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>k = 0, 1, ..., K
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>k = 0, 1, ..., K
 </span></code></pre></div>
 <p>Objective:</p>
 <div class="arithmatex">\[
@@ -2385,24 +2393,26 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 <p>but in different ways.</p>
 <p><strong>Worked example: selecting method</strong></p>
 <p>Problem:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>Same-day delivery with many vehicles and uncertain future orders.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>Same-day delivery with many vehicles and uncertain future orders.
 </span></code></pre></div>
 <p>Recommended combined approach:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>Use RHO for current routing feasibility.
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>Add CFA penalty for using scarce central vehicles.
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>Use sampled look-ahead during peak periods.
-</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>Train VFA offline if simulation is available.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>Use RHO for current routing feasibility.
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>Add CFA penalty for using scarce central vehicles.
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>Use sampled look-ahead during peak periods.
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>Train VFA offline if simulation is available.
 </span></code></pre></div>
 <h4 id="subtopic-approximation-error">Subtopic: approximation error<a class="headerlink" href="#subtopic-approximation-error" title="Permanent link">&para;</a></h4>
 <p><strong>Intuition</strong></p>
 <p>ADP methods are useful because they simplify. Simplification creates error.</p>
 <p><strong>Formal idea</strong></p>
 <p>True value:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>V(S_k^x)
-</span></code></pre></div>
+<div class="arithmatex">\[
+V(S_k^x)
+\]</div>
 <p>Approximate value:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>V_hat(S_k^x)
-</span></code></pre></div>
+<div class="arithmatex">\[
+\hat{V}(S_k^x)
+\]</div>
 <p>Approximation error:</p>
 <div class="arithmatex">\[
 \text{error}=\hat V(S_k^x)-V(S_k^x)
@@ -2418,11 +2428,11 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 <p><strong>Intuition</strong></p>
 <p>One simulation run is only one possible future. Many runs give a more reliable estimate.</p>
 <p><strong>Formal estimate</strong></p>
-<p>For policy <code>pi</code>:</p>
+<p>For policy <span class="arithmatex">\(\pi\)</span>:</p>
 <div class="arithmatex">\[
 \hat J(\pi)=\frac{1}{N}\sum_{n=1}^{N}J^n(\pi)
 \]</div>
-<p>where <code>J^n(pi)</code> is total cost in sample path <code>n</code>.</p>
+<p>where <span class="arithmatex">\(J^n(\pi)\)</span> is total cost in sample path <code>n</code>.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>More sample paths improve stability.</li>
@@ -2431,27 +2441,27 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 </ul>
 <p><strong>Worked example</strong></p>
 <p>Policy costs over five simulation days:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>100, 120, 110, 90, 130
+<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>100, 120, 110, 90, 130
 </span></code></pre></div>
 <p>Average:</p>
 <div class="arithmatex">\[
 \frac{100+120+110+90+130}{5}=110
 \]</div>
 <p>Range:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>90 to 130
+<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>90 to 130
 </span></code></pre></div>
 <p>Business interpretation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>The expected cost is around 110, but performance varies substantially.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>The expected cost is around 110, but performance varies substantially.
 </span></code></pre></div>
 <h4 id="subtopic-sample-path">Subtopic: sample path<a class="headerlink" href="#subtopic-sample-path" title="Permanent link">&para;</a></h4>
 <p><strong>Intuition</strong></p>
 <p>A sample path is one simulated timeline of the future.</p>
 <p><strong>Formal definition</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>sample path n = (omega_1^n, omega_2^n, ..., omega_K^n)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>sample path n = (omega_1^n, omega_2^n, ..., omega_K^n)
 </span></code></pre></div>
 <p><strong>Worked example</strong></p>
 <p>For delivery:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>sample path = all order arrivals and travel-time realizations for one simulated day
+<div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>sample path = all order arrivals and travel-time realizations for one simulated day
 </span></code></pre></div>
 <h3 id="138-lecture-8-deep-dive-sampling-methods-ii">13.8 Lecture 8 Deep Dive: Sampling Methods II<a class="headerlink" href="#138-lecture-8-deep-dive-sampling-methods-ii" title="Permanent link">&para;</a></h3>
 <h4 id="subtopic-deterministic-vs-stochastic-look-ahead">Subtopic: deterministic vs stochastic look-ahead<a class="headerlink" href="#subtopic-deterministic-vs-stochastic-look-ahead" title="Permanent link">&para;</a></h4>
@@ -2459,10 +2469,10 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 <p>Deterministic look-ahead uses one forecasted future. Stochastic look-ahead uses multiple possible futures.</p>
 <p><strong>Formal comparison</strong></p>
 <p>Deterministic:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>solve using forecast omega_bar
+<div class="language-text highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>solve using forecast omega_bar
 </span></code></pre></div>
 <p>Stochastic:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>solve using samples omega^1,...,omega^N
+<div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>solve using samples omega^1,...,omega^N
 </span></code></pre></div>
 <p><strong>Properties</strong></p>
 <table>
@@ -2488,17 +2498,17 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 </table>
 <p><strong>Worked example</strong></p>
 <p>Forecast says 10 orders will arrive. Stochastic scenarios say:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>5, 8, 10, 14, 18 orders
+<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>5, 8, 10, 14, 18 orders
 </span></code></pre></div>
 <p>If capacity is tight, stochastic look-ahead may keep more reserve capacity than deterministic look-ahead.</p>
 <h4 id="subtopic-first-decision-consistency">Subtopic: first-decision consistency<a class="headerlink" href="#subtopic-first-decision-consistency" title="Permanent link">&para;</a></h4>
 <p><strong>Intuition</strong></p>
 <p>In scenario methods, future decisions may differ by scenario because each scenario imagines a different future. But the current decision must be the same in reality because only one current action can be taken now.</p>
 <p><strong>Formal idea</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>x_0 must be chosen before knowing which scenario occurs
+<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>x_0 must be chosen before knowing which scenario occurs
 </span></code></pre></div>
 <p>Future decisions:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>x_1^n may differ by scenario n
+<div class="language-text highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>x_1^n may differ by scenario n
 </span></code></pre></div>
 <p><strong>Properties</strong></p>
 <ul>
@@ -2511,16 +2521,16 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 <p><strong>Intuition</strong></p>
 <p>Features are the inputs used for prediction.</p>
 <p>Examples:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>time of day
-</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>weather
-</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a>zone
-</span><span id="__span-44-4"><a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a>day of week
-</span><span id="__span-44-5"><a id="__codelineno-44-5" name="__codelineno-44-5" href="#__codelineno-44-5"></a>route distance
-</span><span id="__span-44-6"><a id="__codelineno-44-6" name="__codelineno-44-6" href="#__codelineno-44-6"></a>number of open orders
+<div class="language-text highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>time of day
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>weather
+</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a>zone
+</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a>day of week
+</span><span id="__span-36-5"><a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a>route distance
+</span><span id="__span-36-6"><a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a>number of open orders
 </span></code></pre></div>
 <p><strong>Formal definition</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>z = feature vector
-</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a>f(z) = prediction
+<div class="language-text highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>z = feature vector
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>f(z) = prediction
 </span></code></pre></div>
 <p><strong>Properties</strong></p>
 <ul>
@@ -2531,15 +2541,15 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 </ul>
 <p><strong>Worked example</strong></p>
 <p>Travel-time prediction:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>z = (distance, time of day, rain indicator, traffic level)
-</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a>f(z) = predicted travel time
+<div class="language-text highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>z = (distance, time of day, rain indicator, traffic level)
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>f(z) = predicted travel time
 </span></code></pre></div>
 <h4 id="subtopic-traintest-split">Subtopic: train/test split<a class="headerlink" href="#subtopic-traintest-split" title="Permanent link">&para;</a></h4>
 <p><strong>Intuition</strong></p>
 <p>A model should be tested on data it did not train on.</p>
 <p><strong>Formal split</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>training data -&gt; fit f
-</span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a>test data -&gt; evaluate f
+<div class="language-text highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>training data -&gt; fit f
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>test data -&gt; evaluate f
 </span></code></pre></div>
 <p><strong>Properties</strong></p>
 <ul>
@@ -2554,8 +2564,9 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 <p><strong>Intuition</strong></p>
 <p>RL and DDM methods learn what you reward. If the reward is badly designed, the policy can learn the wrong behavior.</p>
 <p><strong>Formal reward</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>R(S_k,x) = revenue - operating cost - delay penalty - rejection penalty
-</span></code></pre></div>
+<div class="arithmatex">\[
+R(S_k,x)=\text{revenue}-\text{operating cost}-\text{delay penalty}-\text{rejection penalty}
+\]</div>
 <p><strong>Properties</strong></p>
 <ul>
 <li>Reward must match business goals.</li>
@@ -2568,12 +2579,13 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 <p><strong>Intuition</strong></p>
 <p>Exploring in the real world can be expensive. Simulation allows policies to learn safely.</p>
 <p><strong>Formal learning loop</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>simulate S_k
-</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a>choose x
-</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>observe R(S_k,x) and S_{k+1}
-</span><span id="__span-49-4"><a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a>update value/policy estimate
-</span><span id="__span-49-5"><a id="__codelineno-49-5" name="__codelineno-49-5" href="#__codelineno-49-5"></a>repeat
-</span></code></pre></div>
+<ol>
+<li>Simulate <span class="arithmatex">\(S_k\)</span>.</li>
+<li>Choose <span class="arithmatex">\(x\)</span>.</li>
+<li>Observe <span class="arithmatex">\(R(S_k,x)\)</span> and <span class="arithmatex">\(S_{k+1}\)</span>.</li>
+<li>Update the value or policy estimate.</li>
+<li>Repeat.</li>
+</ol>
 <p><strong>Properties</strong></p>
 <ul>
 <li>Safe for experimentation.</li>
@@ -2592,8 +2604,10 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 <li>monitoring layer.</li>
 </ol>
 <p><strong>Formal flow</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>data -&gt; S_k -&gt; pi(S_k) -&gt; x -&gt; S_k^x -&gt; omega_{k+1} -&gt; evaluation
-</span></code></pre></div>
+<div class="arithmatex">\[
+\text{data}\rightarrow S_k\rightarrow \pi(S_k)\rightarrow x
+\rightarrow S_k^x\rightarrow \omega_{k+1}\rightarrow \text{evaluation}
+\]</div>
 <p><strong>Properties</strong></p>
 <ul>
 <li>Each layer can fail.</li>
@@ -2602,19 +2616,19 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 </ul>
 <p><strong>Worked example</strong></p>
 <p>An e-grocery platform:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>predict demand by zone
-</span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a>reserve delivery slots
-</span><span id="__span-51-3"><a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a>route vehicles
-</span><span id="__span-51-4"><a id="__codelineno-51-4" name="__codelineno-51-4" href="#__codelineno-51-4"></a>simulate future orders
-</span><span id="__span-51-5"><a id="__codelineno-51-5" name="__codelineno-51-5" href="#__codelineno-51-5"></a>update capacity values
-</span><span id="__span-51-6"><a id="__codelineno-51-6" name="__codelineno-51-6" href="#__codelineno-51-6"></a>monitor lateness and rejections
+<div class="language-text highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>predict demand by zone
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>reserve delivery slots
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>route vehicles
+</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>simulate future orders
+</span><span id="__span-40-5"><a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>update capacity values
+</span><span id="__span-40-6"><a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a>monitor lateness and rejections
 </span></code></pre></div>
 <h4 id="subtopic-comparing-policies-fairly">Subtopic: comparing policies fairly<a class="headerlink" href="#subtopic-comparing-policies-fairly" title="Permanent link">&para;</a></h4>
 <p><strong>Intuition</strong></p>
 <p>To compare policies, test them under the same scenarios. Otherwise differences may come from luck.</p>
 <p><strong>Formal paired comparison</strong></p>
 <p>For scenario <code>n</code>, compare:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a>difference_n = cost_A^n - cost_B^n
+<div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>difference_n = cost_A^n - cost_B^n
 </span></code></pre></div>
 <p>Average difference:</p>
 <div class="arithmatex">\[
@@ -2657,25 +2671,24 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 \frac{10-10+15}{3}=5
 \]</div>
 <p>Interpretation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>Policy B is 5 cost units better on average because A-B is positive.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>Policy B is 5 cost units better on average because A-B is positive.
 </span></code></pre></div>
 <h3 id="1312-lecture-12-deep-dive-exam-strategy">13.12 Lecture 12 Deep Dive: Exam Strategy<a class="headerlink" href="#1312-lecture-12-deep-dive-exam-strategy" title="Permanent link">&para;</a></h3>
 <h4 id="subtopic-how-to-answer-compare-methods">Subtopic: how to answer "compare methods"<a class="headerlink" href="#subtopic-how-to-answer-compare-methods" title="Permanent link">&para;</a></h4>
 <p>Use a three-part structure:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>1. Define each method.
-</span><span id="__span-54-2"><a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a>2. Say what each method approximates.
-</span><span id="__span-54-3"><a id="__codelineno-54-3" name="__codelineno-54-3" href="#__codelineno-54-3"></a>3. Give one merit and one drawback.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>1. Define each method.
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>2. Say what each method approximates.
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a>3. Give one merit and one drawback.
 </span></code></pre></div>
 <p>Example answer:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>RHO repeatedly solves the current optimization problem and is practical when existing static models are available, but it may be myopic. CFA modifies the cost function or constraints to preserve future flexibility, but its penalties or buffers must be tuned. VFA approximates the future value V(S_k^x), making decisions more anticipatory, but it requires data, features, and validation.
-</span></code></pre></div>
+<p>RHO repeatedly solves the current optimization problem and is practical when existing static models are available, but it may be myopic. CFA modifies the cost function or constraints to preserve future flexibility, but its penalties or buffers must be tuned. VFA approximates the future value <span class="arithmatex">\(V(S_k^x)\)</span>, making decisions more anticipatory, but it requires data, features, and validation.</p>
 <h4 id="subtopic-how-to-answer-calculation-questions">Subtopic: how to answer calculation questions<a class="headerlink" href="#subtopic-how-to-answer-calculation-questions" title="Permanent link">&para;</a></h4>
 <p>Use this scratch-work pattern:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a>Decision:
-</span><span id="__span-56-2"><a id="__codelineno-56-2" name="__codelineno-56-2" href="#__codelineno-56-2"></a>Immediate:
-</span><span id="__span-56-3"><a id="__codelineno-56-3" name="__codelineno-56-3" href="#__codelineno-56-3"></a>Future:
-</span><span id="__span-56-4"><a id="__codelineno-56-4" name="__codelineno-56-4" href="#__codelineno-56-4"></a>Total:
-</span><span id="__span-56-5"><a id="__codelineno-56-5" name="__codelineno-56-5" href="#__codelineno-56-5"></a>Chosen:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>Decision:
+</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>Immediate:
+</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a>Future:
+</span><span id="__span-44-4"><a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a>Total:
+</span><span id="__span-44-5"><a id="__codelineno-44-5" name="__codelineno-44-5" href="#__codelineno-44-5"></a>Chosen:
 </span></code></pre></div>
 <p>Worked format:</p>
 <table>
@@ -2703,7 +2716,7 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 </tbody>
 </table>
 <p>For minimization:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-57-1"><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a>choose B
+<div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>choose B
 </span></code></pre></div>
 <h4 id="subtopic-how-to-avoid-notation-mistakes">Subtopic: how to avoid notation mistakes<a class="headerlink" href="#subtopic-how-to-avoid-notation-mistakes" title="Permanent link">&para;</a></h4>
 <p>Write symbols with words:</p>
@@ -2750,19 +2763,19 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 </tr>
 <tr>
 <td>"orders arrive during the day"</td>
-<td>stochastic information <code>omega_{k+1}</code></td>
+<td>stochastic information <span class="arithmatex">\(\omega_{k+1}\)</span></td>
 </tr>
 <tr>
 <td>"the dispatcher decides"</td>
-<td>decision <code>x in X(S_k)</code></td>
+<td>decision <span class="arithmatex">\(x\in X(S_k)\)</span></td>
 </tr>
 <tr>
 <td>"drivers become unavailable"</td>
-<td>post-decision state <code>S_k^x</code></td>
+<td>post-decision state <span class="arithmatex">\(S_k^x\)</span></td>
 </tr>
 <tr>
 <td>"new requests appear"</td>
-<td>transition to <code>S_{k+1}</code></td>
+<td>transition to <span class="arithmatex">\(S_{k+1}\)</span></td>
 </tr>
 <tr>
 <td>"minimize total delay"</td>
@@ -2783,8 +2796,8 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 <p>The managerial lesson is that predictive analytics and prescriptive analytics are connected but distinct. Better forecasts only create value if they improve the decisions made by the decision model.</p>
 <h3 id="1314-course-add-on-why-post-decision-states-are-so-useful">13.14 Course Add-On: Why Post-Decision States Are So Useful<a class="headerlink" href="#1314-course-add-on-why-post-decision-states-are-so-useful" title="Permanent link">&para;</a></h3>
 <p>The post-decision state separates two things students often mix together:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-58-1"><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a>what the decision maker controls
-</span><span id="__span-58-2"><a id="__codelineno-58-2" name="__codelineno-58-2" href="#__codelineno-58-2"></a>what the world reveals afterward
+<div class="language-text highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>what the decision maker controls
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a>what the world reveals afterward
 </span></code></pre></div>
 <p>If a driver is assigned to an order, that is controlled. If a new order appears five minutes later, that is random information. The post-decision state records the controlled update before the randomness arrives.</p>
 <p>Formal sequence:</p>
@@ -2792,9 +2805,11 @@ S_{k+1}=\max\{S_k+x-D_{k+1},0\}
 S_k \xrightarrow{x} S_k^x \xrightarrow{\omega_{k+1}} S_{k+1}.
 \]</div>
 <p>In words:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a>state now -&gt; decision effect -&gt; random future information -&gt; next state
-</span></code></pre></div>
-<p>This makes Bellman calculations cleaner because the future value can be attached to <code>S_k^x</code>.</p>
+<div class="arithmatex">\[
+\text{state now}\rightarrow\text{decision effect}\rightarrow
+\text{random future information}\rightarrow\text{next state}
+\]</div>
+<p>This makes Bellman calculations cleaner because the future value can be attached to <span class="arithmatex">\(S_k^x\)</span>.</p>
 <h3 id="1315-course-add-on-how-adp-methods-fail">13.15 Course Add-On: How ADP Methods Fail<a class="headerlink" href="#1315-course-add-on-how-adp-methods-fail" title="Permanent link">&para;</a></h3>
 <p>Good exam answers do not only praise methods. They explain failure modes.</p>
 <table>
@@ -2839,7 +2854,7 @@ S_k \xrightarrow{x} S_k^x \xrightarrow{\omega_{k+1}} S_{k+1}.
 </tbody>
 </table>
 <p>The safest exam structure is:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-60-1"><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a>Method -&gt; what it approximates -&gt; why useful -&gt; main limitation -&gt; example.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>Method -&gt; what it approximates -&gt; why useful -&gt; main limitation -&gt; example.
 </span></code></pre></div>
 <hr />
 

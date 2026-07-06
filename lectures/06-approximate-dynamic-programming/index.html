@@ -1300,7 +1300,7 @@ x = \arg\min_{x\in X(S_k)}
 <tr>
 <td>Value Function Approximation (VFA)</td>
 <td>future value</td>
-<td>estimate <code>V(S_k^x)</code></td>
+<td>estimate <span class="arithmatex">\(V(S_k^x)\)</span></td>
 </tr>
 </tbody>
 </table>
@@ -1319,7 +1319,7 @@ x = \arg\min_{x\in X(S_k)}
 <div class="arithmatex">\[
 \pi_\theta(S_k)=x
 \]</div>
-<p>where <code>theta</code> is a parameter such as a threshold or weight.</p>
+<p>where <span class="arithmatex">\(\theta\)</span> is a parameter such as a threshold or weight.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>Fast and interpretable.</li>
@@ -1442,7 +1442,7 @@ x = \arg\min_{x\in X(S)}
 \]</div>
 <p>where:</p>
 <ul>
-<li><code>R(S,x)</code> is the original cost,</li>
+<li><span class="arithmatex">\(R(S,x)\)</span> is the original cost,</li>
 <li><code>I(S,x)</code> is an incentive or penalty.</li>
 </ul>
 <p>Constraint modification:</p>
@@ -1574,10 +1574,10 @@ x = \arg\min_{x\in X(S_k)}
 <p><strong>Intuition</strong></p>
 <p>Look-ahead builds a limited future tree or scenario model from the current state.</p>
 <p><strong>Formal idea</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>estimated value of x =
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  immediate R(S_k,x)
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  + simulated/optimized value over a limited future
-</span></code></pre></div>
+<div class="arithmatex">\[
+\text{estimated value of }x
+= R(S_k,x)+\text{simulated or optimized value over a limited future}.
+\]</div>
 <p><strong>Properties</strong></p>
 <ul>
 <li>More anticipatory than RHO.</li>
@@ -1623,8 +1623,7 @@ x = \arg\min_{x\in X(S_k)}
 </tbody>
 </table>
 <h3 id="68-adp-exam-template">6.8 ADP Exam Template<a class="headerlink" href="#68-adp-exam-template" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ADP is used because exact dynamic programming is infeasible in large stochastic dynamic problems. ADP approximates parts of the Bellman decision. PFA approximates the policy directly, RHO repeatedly optimizes the current problem, CFA modifies costs or constraints, look-ahead solves a limited future, and VFA approximates future value V(S_k^x).
-</span></code></pre></div>
+<p>ADP is used because exact dynamic programming is infeasible in large stochastic dynamic problems. ADP approximates parts of the Bellman decision. PFA approximates the policy directly, RHO repeatedly optimizes the current problem, CFA modifies costs or constraints, look-ahead solves a limited future, and VFA approximates future value <span class="arithmatex">\(V(S_k^x)\)</span>.</p>
 <h3 id="69-choosing-and-comparing-adp-methods">6.9 Choosing and Comparing ADP Methods<a class="headerlink" href="#69-choosing-and-comparing-adp-methods" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
 <p>ADP methods are not rivals in a tournament where one always wins. They are tools for different business situations. The exam often asks you to compare them, so answer in terms of what each method approximates.</p>
@@ -1688,18 +1687,18 @@ x = \arg\min_{x\in X(S_k)}
 </table>
 <p><strong>Worked example: same-day delivery method choice</strong></p>
 <p>Problem:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Many orders arrive during the day.
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>Vehicles have capacity and time windows.
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>Future demand is uncertain.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Many orders arrive during the day.
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Vehicles have capacity and time windows.
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>Future demand is uncertain.
 </span></code></pre></div>
 <p>Possible design:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>RHO solves the current routing problem.
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>CFA penalizes using the last vehicle in a high-demand zone.
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>Look-ahead samples future orders during peak periods.
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>VFA estimates the value of remaining vehicle capacity by zone and time.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>RHO solves the current routing problem.
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>CFA penalizes using the last vehicle in a high-demand zone.
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>Look-ahead samples future orders during peak periods.
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>VFA estimates the value of remaining vehicle capacity by zone and time.
 </span></code></pre></div>
 <p>Exam insight:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Combined ADP is often more realistic than choosing exactly one class.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Combined ADP is often more realistic than choosing exactly one class.
 </span></code></pre></div>
 <h3 id="610-course-policy-class-map-and-method-choice">6.10 Course Policy-Class Map and Method Choice<a class="headerlink" href="#610-course-policy-class-map-and-method-choice" title="Permanent link">&para;</a></h3>
 <p><img alt="ADP policy classes" src="../../assets/diagrams/adp-policy-classes.svg" /></p>
@@ -1717,7 +1716,7 @@ x = \arg\min_{x\in X(S_k)}
 <tbody>
 <tr>
 <td>PFA</td>
-<td>direct mapping <code>S_k -&gt; x</code></td>
+<td>direct mapping <span class="arithmatex">\(S_k\to x\)</span></td>
 <td>knapsack threshold or Trucks &amp; Barges rules</td>
 <td>fast and interpretable, but may miss future value</td>
 </tr>
@@ -1725,7 +1724,7 @@ x = \arg\min_{x\in X(S_k)}
 <td>RHO</td>
 <td>solves current deterministic problem</td>
 <td>current routing/assignment</td>
-<td>uses optimization, but <code>V=0</code> so it is myopic</td>
+<td>uses optimization, but <span class="arithmatex">\(V=0\)</span> so it is myopic</td>
 </tr>
 <tr>
 <td>CFA</td>
@@ -1741,7 +1740,7 @@ x = \arg\min_{x\in X(S_k)}
 </tr>
 <tr>
 <td>VFA</td>
-<td>approximate <code>V(S_k^x)</code></td>
+<td>approximate <span class="arithmatex">\(V(S_k^x)\)</span></td>
 <td>lookup table for time/capacity</td>
 <td>learns future value, but needs features and validation</td>
 </tr>
@@ -1755,7 +1754,7 @@ x = \arg\min_{x\in X(S_k)}
 <div class="arithmatex">\[
 \pi_\theta(S_k)=\text{accept if }\frac{\text{money}}{\text{space}}&gt;\theta.
 \]</div>
-<p>If <code>theta=1</code>, accept offers earning more than 1 money per unit of capacity.</p>
+<p>If <span class="arithmatex">\(\theta=1\)</span>, accept offers earning more than 1 money per unit of capacity.</p>
 <p><strong>CFA version</strong></p>
 <p>Add a penalty for using scarce capacity early:</p>
 <div class="arithmatex">\[

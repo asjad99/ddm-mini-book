@@ -1414,12 +1414,11 @@ V(S_k)=\operatorname{best}_{x\in X(S_k)}
 <div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>Exact DP is not a practical solution method for the real system.
 </span></code></pre></div>
 <h3 id="55-exam-template">5.5 Exam Template<a class="headerlink" href="#55-exam-template" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>An MDP model should define decision points, state S_k, feasible decisions x in X(S_k), immediate reward/cost R(S_k,x), post-decision state S_k^x, stochastic information omega_{k+1}, transition probabilities P, and the objective. Exact dynamic programming evaluates immediate reward/cost plus future value, but for realistic problems the state, decision, and information spaces become too large, motivating ADP.
-</span></code></pre></div>
+<p>An MDP model should define decision points, state <span class="arithmatex">\(S_k\)</span>, feasible decisions <span class="arithmatex">\(x\in X(S_k)\)</span>, immediate reward/cost <span class="arithmatex">\(R(S_k,x)\)</span>, post-decision state <span class="arithmatex">\(S_k^x\)</span>, stochastic information <span class="arithmatex">\(\omega_{k+1}\)</span>, transition probabilities <span class="arithmatex">\(P\)</span>, and the objective. Exact dynamic programming evaluates immediate reward/cost plus future value, but for realistic problems the state, decision, and information spaces become too large, motivating ADP.</p>
 <h3 id="56-bellman-as-a-business-balance-sheet">5.6 Bellman as a Business Balance Sheet<a class="headerlink" href="#56-bellman-as-a-business-balance-sheet" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
 <p>The Bellman equation is easiest to understand as a balance sheet for a decision. Every decision has:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>current impact + future impact
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>current impact + future impact
 </span></code></pre></div>
 <p>A manager might be tempted to look only at current impact. DDM forces the manager to put the future impact on the same line.</p>
 <pre class="mermaid"><code>flowchart TB
@@ -1442,10 +1441,11 @@ V(S_k)=\operatorname{best}_{x\in X(S_k)}
     classDef total fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#0f172a;
     classDef choice fill:#f8fafc,stroke:#334155,stroke-width:2px,color:#0f172a;</code></pre>
 <p><strong>Worked example: inventory with terminal penalty</strong></p>
-<p>An inventory manager decides whether to order <code>x = 0</code> or <code>x = 5</code> units before the final day. Ordering costs 2 per unit. If inventory is short at the end, shortage penalty is 8 per missing unit.</p>
+<p>An inventory manager decides whether to order <span class="arithmatex">\(x=0\)</span> or <span class="arithmatex">\(x=5\)</span> units before the final day. Ordering costs 2 per unit. If inventory is short at the end, shortage penalty is 8 per missing unit.</p>
 <p>Current inventory:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>S_k = 3 units
-</span></code></pre></div>
+<div class="arithmatex">\[
+S_k=3\text{ units}
+\]</div>
 <p>Demand tomorrow has two possibilities:</p>
 <table>
 <thead>
@@ -1465,23 +1465,28 @@ V(S_k)=\operatorname{best}_{x\in X(S_k)}
 </tr>
 </tbody>
 </table>
-<p>Decision <code>x = 0</code>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>order cost = 0
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>shortage if demand 4 = 1 -&gt; penalty 8
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>shortage if demand 8 = 5 -&gt; penalty 40
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>expected terminal penalty = 0.5*8 + 0.5*40 = 24
-</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>total expected cost = 24
-</span></code></pre></div>
-<p>Decision <code>x = 5</code>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>order cost = 5*2 = 10
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>inventory after order = 8
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>shortage if demand 4 = 0
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>shortage if demand 8 = 0
-</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>total expected cost = 10
-</span></code></pre></div>
+<p>Decision <span class="arithmatex">\(x=0\)</span>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\text{order cost} &amp;= 0,\\
+\text{shortage if demand is }4 &amp;= 1 \Rightarrow \text{penalty }8,\\
+\text{shortage if demand is }8 &amp;= 5 \Rightarrow \text{penalty }40,\\
+\text{expected terminal penalty} &amp;= 0.5(8)+0.5(40)=24,\\
+\text{total expected cost} &amp;= 24.
+\end{aligned}
+\]</div>
+<p>Decision <span class="arithmatex">\(x=5\)</span>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\text{order cost} &amp;= 5(2)=10,\\
+\text{inventory after order} &amp;= 8,\\
+\text{shortage if demand is }4 &amp;= 0,\\
+\text{shortage if demand is }8 &amp;= 0,\\
+\text{total expected cost} &amp;= 10.
+\end{aligned}
+\]</div>
 <p>Decision:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>order 5 units because 10 &lt; 24
-</span></code></pre></div>
+<p>Order 5 units because <span class="arithmatex">\(10&lt;24\)</span>.</p>
 <h3 id="57-slide-worked-example-parcel-replenishment-recursion">5.7 Slide Worked Example: Parcel Replenishment Recursion<a class="headerlink" href="#57-slide-worked-example-parcel-replenishment-recursion" title="Permanent link">&para;</a></h3>
 <p><strong>Mental model</strong></p>
 <p>The MDP recursion example in the slides is about a vehicle with limited fill level serving customers. After serving a customer, demand can be low or high. The vehicle may choose to go directly to the next customer or replenish at the depot. This is a small classroom version of a huge real routing problem.</p>
@@ -1500,7 +1505,7 @@ V(S_k)=\operatorname{best}_{x\in X(S_k)}
 <td>before visiting the next customer</td>
 </tr>
 <tr>
-<td>State <code>S_k</code></td>
+<td>State <span class="arithmatex">\(S_k\)</span></td>
 <td>current position and fill level</td>
 </tr>
 <tr>
@@ -1508,15 +1513,15 @@ V(S_k)=\operatorname{best}_{x\in X(S_k)}
 <td>go next (<code>N</code>) or replenish at depot (<code>A</code>)</td>
 </tr>
 <tr>
-<td>Reward/cost <code>R(S_k,x)</code></td>
+<td>Reward/cost <span class="arithmatex">\(R(S_k,x)\)</span></td>
 <td>travel time or penalty</td>
 </tr>
 <tr>
-<td>Post-decision state <code>S_k^x</code></td>
+<td>Post-decision state <span class="arithmatex">\(S_k^x\)</span></td>
 <td>position/fill after the chosen action before demand is realized</td>
 </tr>
 <tr>
-<td><code>omega_{k+1}</code></td>
+<td><span class="arithmatex">\(\omega_{k+1}\)</span></td>
 <td>customer demand realization</td>
 </tr>
 <tr>
@@ -1530,12 +1535,12 @@ V(S_k)=\operatorname{best}_{x\in X(S_k)}
 <div class="arithmatex">\[
 V(S_k)=\min_{x\in X(S_k)}\left[R(S_k,x)+V(S_k^x)\right].
 \]</div>
-<p>If demand has two equally likely outcomes after <code>S_k^x</code>, then:</p>
+<p>If demand has two equally likely outcomes after <span class="arithmatex">\(S_k^x\)</span>, then:</p>
 <div class="arithmatex">\[
 V(S_k^x)=0.5V(S_{k+1}^{low})+0.5V(S_{k+1}^{high}).
 \]</div>
 <p><strong>Small numeric version</strong></p>
-<p>Suppose state <code>S_k=(position 1, fill 2)</code>.</p>
+<p>Suppose state <span class="arithmatex">\(S_k=(\text{position }1,\text{ fill }2)\)</span>.</p>
 <table>
 <thead>
 <tr>

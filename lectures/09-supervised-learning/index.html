@@ -1271,8 +1271,9 @@
 <p><strong>Intuition</strong></p>
 <p>Good prediction is not the final goal. The final goal is better decisions.</p>
 <p><strong>Formal pipeline</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>features z -&gt; prediction f(z) -&gt; state S_k -&gt; decision x in X(S_k)
-</span></code></pre></div>
+<div class="arithmatex">\[
+z \rightarrow f(z) \rightarrow S_k \rightarrow x\in X(S_k)
+\]</div>
 <p><strong>Properties</strong></p>
 <ul>
 <li>Prediction errors can create bad decisions.</li>
@@ -1281,11 +1282,11 @@
 </ul>
 <p><strong>Worked example</strong></p>
 <p>Travel-time model predicts:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Route A = 20 minutes
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>Route B = 25 minutes
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Route A = 20 minutes
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>Route B = 25 minutes
 </span></code></pre></div>
 <p>Decision:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>choose Route A
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>choose Route A
 </span></code></pre></div>
 <p>If the model underestimates Route A during rain, the decision model repeatedly chooses the wrong route.</p>
 <h3 id="95-supervised-learning-vs-adp-vs-rl">9.5 Supervised Learning vs ADP vs RL<a class="headerlink" href="#95-supervised-learning-vs-adp-vs-rl" title="Permanent link">&para;</a></h3>
@@ -1316,7 +1317,7 @@
 </tbody>
 </table>
 <p>Exam phrase:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Supervised learning can estimate information models such as demand or travel-time predictions. ADP and RL-style methods use such information to choose decisions over time.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Supervised learning can estimate information models such as demand or travel-time predictions. ADP and RL-style methods use such information to choose decisions over time.
 </span></code></pre></div>
 <h3 id="96-decision-focused-supervised-learning">9.6 Decision-Focused Supervised Learning<a class="headerlink" href="#96-decision-focused-supervised-learning" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
@@ -1342,11 +1343,14 @@
 \hat y=f(z)
 \]</div>
 <p>Decision use:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>S_k includes y_hat
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>x = pi(S_k)
-</span></code></pre></div>
+<div class="arithmatex">\[
+\begin{aligned}
+S_k &amp;\text{ includes } \hat{y},\\
+x &amp;= \pi(S_k).
+\end{aligned}
+\]</div>
 <p>Translation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>The prediction becomes part of the state or information model; it is not the decision itself.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>The prediction becomes part of the state or information model; it is not the decision itself.
 </span></code></pre></div>
 <p><strong>Worked example: travel-time prediction and routing</strong></p>
 <p>Two routes:</p>
@@ -1373,7 +1377,7 @@
 </table>
 <p>If the model ignores rain, it chooses highway. If the model includes rain as a feature, it chooses local road.</p>
 <p>Business lesson:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>The feature &quot;rain&quot; matters because it changes the decision.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>The feature &quot;rain&quot; matters because it changes the decision.
 </span></code></pre></div>
 <p><strong>Approach comparison</strong></p>
 <table>
@@ -1420,7 +1424,7 @@
 <div class="arithmatex">\[
 \hat y=f_\theta(z).
 \]</div>
-<p>Business translation: the model turns observed features into a forecast used in <code>S_k</code>, <code>omega_{k+1}</code>, or transition probabilities.</p>
+<p>Business translation: the model turns observed features into a forecast used in <span class="arithmatex">\(S_k\)</span>, <span class="arithmatex">\(\omega_{k+1}\)</span>, or transition probabilities.</p>
 <p><strong>Worked example: travel-time prediction</strong></p>
 <table>
 <thead>
@@ -1457,7 +1461,7 @@
 S_k=(t_k,\text{vehicles},\text{orders},\hat\tau(t_k)).
 \]</div>
 <p><strong>Decision consequence</strong></p>
-<p>A better travel-time forecast can change the route selected by the decision model. But the forecast is still not the decision. The decision remains <code>x in X(S_k)</code>.</p>
+<p>A better travel-time forecast can change the route selected by the decision model. But the forecast is still not the decision. The decision remains <span class="arithmatex">\(x\in X(S_k)\)</span>.</p>
 <h3 id="99-validation-for-decision-use">9.9 Validation For Decision Use<a class="headerlink" href="#99-validation-for-decision-use" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
 <p>A prediction model can look accurate statistically but still be weak for decisions. DDM cares whether prediction errors change the chosen decision or harm the objective.</p>
@@ -1490,7 +1494,7 @@ S_k=(t_k,\text{vehicles},\text{orders},\hat\tau(t_k)).
 <p><strong>Exam phrase</strong></p>
 <p>Supervised learning supports DDM by estimating uncertain quantities for the information model. The final decision still requires a decision model with feasible actions, costs/rewards, and an objective.</p>
 <p><strong>Chapter source note</strong></p>
-<p>Course basis: DDM information-modeling slides and supervised-learning lecture topic. Textbook enrichment: Powell on online learning, lookup tables, aggregation, and learning functions; Kochenderfer et al. on parameter learning and prediction as decision support. Supervised learning supports <code>S_k</code> and <code>omega_{k+1}</code>; it does not replace the decision model.</p>
+<p>Course basis: DDM information-modeling slides and supervised-learning lecture topic. Textbook enrichment: Powell on online learning, lookup tables, aggregation, and learning functions; Kochenderfer et al. on parameter learning and prediction as decision support. Supervised learning supports <span class="arithmatex">\(S_k\)</span> and <span class="arithmatex">\(\omega_{k+1}\)</span>; it does not replace the decision model.</p>
 <hr />
 
 

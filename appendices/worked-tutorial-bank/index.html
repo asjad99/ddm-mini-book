@@ -1192,16 +1192,16 @@
 <p>Decision point:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>whenever a request arrives, or every short planning interval
 </span></code></pre></div>
-<p>State <code>S_k</code>:</p>
+<p>State <span class="arithmatex">\(S_k\)</span>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>time of day, vehicle locations, vehicle capacities/battery, open requests, traffic condition, charging-station availability
 </span></code></pre></div>
-<p>Decision <code>x in X(S_k)</code>:</p>
+<p>Decision <span class="arithmatex">\(x\in X(S_k)\)</span>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>accept/reject request, assign a vehicle, reposition idle vehicles, send a vehicle to charge
 </span></code></pre></div>
-<p>Post-decision state <code>S_k^x</code>:</p>
+<p>Post-decision state <span class="arithmatex">\(S_k^x\)</span>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>vehicle commitments and positions after assignment/repositioning, before the next request or travel-time realization
 </span></code></pre></div>
-<p>Stochastic information <code>omega_{k+1}</code>:</p>
+<p>Stochastic information <span class="arithmatex">\(\omega_{k+1}\)</span>:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>new requests, cancellations, travel-time realizations, charging-station occupancy
 </span></code></pre></div>
 <p><strong>Spatial demand pattern example</strong></p>
@@ -1302,7 +1302,7 @@ S_k=(\text{time},\ \text{driver routes/availability},\ \text{open orders},
 <td>each new order, each dispatch opportunity, or every few minutes</td>
 </tr>
 <tr>
-<td>State <code>S_k</code></td>
+<td>State <span class="arithmatex">\(S_k\)</span></td>
 <td>current time, three driver statuses, current routes, open orders, locations, order times</td>
 </tr>
 <tr>
@@ -1310,15 +1310,15 @@ S_k=(\text{time},\ \text{driver routes/availability},\ \text{open orders},
 <td>dispatch now or wait; assign orders to drivers; update routes</td>
 </tr>
 <tr>
-<td>Cost <code>R(S_k,x)</code></td>
+<td>Cost <span class="arithmatex">\(R(S_k,x)\)</span></td>
 <td>delay, travel time, lateness penalty, service-quality penalty</td>
 </tr>
 <tr>
-<td>Post-decision state <code>S_k^x</code></td>
+<td>Post-decision state <span class="arithmatex">\(S_k^x\)</span></td>
 <td>routes and driver availability after dispatch decision</td>
 </tr>
 <tr>
-<td>Stochastic information <code>omega_{k+1}</code></td>
+<td>Stochastic information <span class="arithmatex">\(\omega_{k+1}\)</span></td>
 <td>new orders, prep completion, travel-time realization</td>
 </tr>
 <tr>
@@ -1328,29 +1328,28 @@ S_k=(\text{time},\ \text{driver routes/availability},\ \text{open orders},
 </tbody>
 </table>
 <p>Common mistake:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Do not put future unknown pizza orders into S_k. Future orders are omega_{k+1}.
-</span></code></pre></div>
+<p>Do not put future unknown pizza orders into <span class="arithmatex">\(S_k\)</span>. Future orders are <span class="arithmatex">\(\omega_{k+1}\)</span>.</p>
 <h3 id="a4-trucks-barges">A.4 Trucks &amp; Barges<a class="headerlink" href="#a4-trucks-barges" title="Permanent link">&para;</a></h3>
 <p>MDP:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Decision points: each day
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>State: day, yard containers, destinations, due dates, known future containers
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>Decision: truck, barge, train, or hold
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>Cost: transport, setup, lateness, clean-up
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>Post-decision state: yard after shipments
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>Stochastic information: random arrivals and clean-up costs
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>Objective: minimize expected total cost
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Decision points: each day
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>State: day, yard containers, destinations, due dates, known future containers
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>Decision: truck, barge, train, or hold
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>Cost: transport, setup, lateness, clean-up
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>Post-decision state: yard after shipments
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>Stochastic information: random arrivals and clean-up costs
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>Objective: minimize expected total cost
 </span></code></pre></div>
 <p><strong>Policy Function Approximation rule design</strong></p>
 <p>The tutorial describes PFA implementation through filters, rules, and conditions. A business-friendly PFA can be written as:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>If container is urgent and barge is not soon available, use truck.
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>If many containers share a destination and barge departure is soon, use barge.
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>If due date is far away and yard capacity is not tight, hold.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>If container is urgent and barge is not soon available, use truck.
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>If many containers share a destination and barge departure is soon, use barge.
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>If due date is far away and yard capacity is not tight, hold.
 </span></code></pre></div>
 <p>Formal policy:</p>
 <div class="arithmatex">\[
 \pi_\theta(S_k)=x,
 \]</div>
-<p>where <code>theta</code> contains thresholds such as urgency cutoff, minimum barge fill, or maximum holding days.</p>
+<p>where <span class="arithmatex">\(\theta\)</span> contains thresholds such as urgency cutoff, minimum barge fill, or maximum holding days.</p>
 <p><strong>Worked rule comparison</strong></p>
 <table>
 <thead>
@@ -1379,24 +1378,24 @@ S_k=(\text{time},\ \text{driver routes/availability},\ \text{open orders},
 </tbody>
 </table>
 <p>Exam phrase:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>A PFA is suitable when the policy can be expressed as operational rules using filters and conditions. It is fast and interpretable, but it may fail if thresholds are poorly tuned.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>A PFA is suitable when the policy can be expressed as operational rules using filters and conditions. It is fast and interpretable, but it may fail if thresholds are poorly tuned.
 </span></code></pre></div>
 <h3 id="a5-dynamic-knapsack">A.5 Dynamic Knapsack<a class="headerlink" href="#a5-dynamic-knapsack" title="Permanent link">&para;</a></h3>
 <p>State:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>time, remaining capacity, current item
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>time, remaining capacity, current item
 </span></code></pre></div>
 <p>Decision:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>accept or reject
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>accept or reject
 </span></code></pre></div>
 <p>PFA:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>accept if Money / Space &gt; threshold
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>accept if Money / Space &gt; threshold
 </span></code></pre></div>
 <p>VFA insight:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>Accepting a low-value item may be bad if it consumes capacity needed for future high-value items.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>Accepting a low-value item may be bad if it consumes capacity needed for future high-value items.
 </span></code></pre></div>
 <p><img alt="Dynamic knapsack VFA learning" src="../../assets/diagrams/knapsack-vfa-learning.svg" /></p>
 <p><strong>PFA threshold example</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>Accept if Money / Space &gt; 1.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>Accept if Money / Space &gt; 1.
 </span></code></pre></div>
 <table>
 <thead>
@@ -1459,13 +1458,13 @@ S_k=(\text{time},\ \text{driver routes/availability},\ \text{open orders},
 <tr>
 <td>accept</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;"><code>V_hat(t+1,4)=3</code></td>
+<td style="text-align: right;"><span class="arithmatex">\(\hat{V}(t+1,4)=3\)</span></td>
 <td style="text-align: right;">5</td>
 </tr>
 <tr>
 <td>reject</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;"><code>V_hat(t+1,5)=6</code></td>
+<td style="text-align: right;"><span class="arithmatex">\(\hat{V}(t+1,5)=6\)</span></td>
 <td style="text-align: right;">6</td>
 </tr>
 </tbody>
@@ -1473,13 +1472,13 @@ S_k=(\text{time},\ \text{driver routes/availability},\ \text{open orders},
 <p>VFA rejects because keeping capacity has higher estimated future value.</p>
 <h3 id="a6-newsvendor-style-stocking-decision">A.6 Newsvendor-Style Stocking Decision<a class="headerlink" href="#a6-newsvendor-style-stocking-decision" title="Permanent link">&para;</a></h3>
 <p>Problem:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>Choose quantity q before random demand D.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>Choose quantity q before random demand D.
 </span></code></pre></div>
 <p>Cost:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>ordering cost + shortage cost + leftover cost
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>ordering cost + shortage cost + leftover cost
 </span></code></pre></div>
 <p>Expected-cost idea:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>Evaluate q across possible demand values and choose the q with lowest expected cost.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>Evaluate q across possible demand values and choose the q with lowest expected cost.
 </span></code></pre></div>
 <p>Mini calculation:</p>
 <table>
@@ -1518,7 +1517,7 @@ E[\text{cost}] &amp;= 0.3\cdot4 + 0.4\cdot0 + 0.3\cdot12 \\
 <h3 id="a7-exam-style-mdp-graph-calculation">A.7 Exam-Style MDP Graph Calculation<a class="headerlink" href="#a7-exam-style-mdp-graph-calculation" title="Permanent link">&para;</a></h3>
 <p>Use this for tutorial graph questions.</p>
 <p><strong>Step 1: terminal values</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>At the final states, write the given terminal reward/cost or 0 if specified.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>At the final states, write the given terminal reward/cost or 0 if specified.
 </span></code></pre></div>
 <p><strong>Step 2: post-decision values</strong></p>
 <p>For a post-decision state with two possible next states:</p>

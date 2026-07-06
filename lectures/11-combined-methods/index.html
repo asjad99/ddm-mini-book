@@ -1272,10 +1272,12 @@
 <p><strong>Intuition</strong></p>
 <p>A policy is only useful if it performs well under realistic conditions. Validation means testing it.</p>
 <p><strong>Formal evaluation</strong></p>
-<p>For policy <code>pi</code>, simulate <code>N</code> sample paths:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>estimated performance =
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>(1/N) * sum_{n=1}^N total cost of policy pi in sample path n
-</span></code></pre></div>
+<p>For policy <span class="arithmatex">\(\pi\)</span>, simulate <span class="arithmatex">\(N\)</span> sample paths:</p>
+<div class="arithmatex">\[
+\widehat{J}(\pi)
+=\frac{1}{N}\sum_{n=1}^{N}J^n(\pi),
+\]</div>
+<p>where <span class="arithmatex">\(J^n(\pi)\)</span> is the total cost of policy <span class="arithmatex">\(\pi\)</span> in sample path <span class="arithmatex">\(n\)</span>.</p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>Test on many scenarios.</li>
@@ -1315,7 +1317,7 @@
 </tbody>
 </table>
 <p>Business interpretation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>RHO + CFA improves service but costs more. The manager must decide whether the service improvement is worth the extra cost.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>RHO + CFA improves service but costs more. The manager must decide whether the service improvement is worth the extra cost.
 </span></code></pre></div>
 <h3 id="116-designing-a-practical-decision-architecture">11.6 Designing a Practical Decision Architecture<a class="headerlink" href="#116-designing-a-practical-decision-architecture" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
@@ -1346,18 +1348,18 @@
     classDef learn fill:#fae8ff,stroke:#c026d3,stroke-width:2px,color:#0f172a;</code></pre>
 <p><strong>Worked example: choosing a combined method for e-grocery</strong></p>
 <p>Problem:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Customers book delivery windows.
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>Future orders are uncertain.
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>Vehicles and drivers are limited.
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>Late deliveries are costly.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Customers book delivery windows.
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Future orders are uncertain.
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>Vehicles and drivers are limited.
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Late deliveries are costly.
 </span></code></pre></div>
 <p>Combined method:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Supervised learning predicts demand by zone and time.
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>RHO builds current routes.
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>CFA penalizes overfilling scarce evening capacity.
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>Look-ahead samples future orders before accepting a new slot.
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>VFA estimates the value of remaining capacity by zone/time.
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>Simulation validates service and cost tradeoffs.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Supervised learning predicts demand by zone and time.
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>RHO builds current routes.
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>CFA penalizes overfilling scarce evening capacity.
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>Look-ahead samples future orders before accepting a new slot.
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>VFA estimates the value of remaining capacity by zone/time.
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>Simulation validates service and cost tradeoffs.
 </span></code></pre></div>
 <p><strong>Policy validation checklist</strong></p>
 <table>
@@ -1459,7 +1461,7 @@
 <th>Current decision</th>
 <th style="text-align: right;">Immediate cost</th>
 <th style="text-align: right;">Two-step sampled future</th>
-<th style="text-align: right;">Terminal <code>V_hat</code></th>
+<th style="text-align: right;">Terminal <span class="arithmatex">\(\hat{V}\)</span></th>
 <th style="text-align: right;">Total</th>
 </tr>
 </thead>

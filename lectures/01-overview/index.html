@@ -1202,8 +1202,7 @@ S_k^x = \text{car distribution after assignment}
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>The best current assignment is not always the best dynamic policy.
 </span></code></pre></div>
 <p><strong>Exam phrase</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>The problem is dynamic because decisions are made at multiple decision points and new information arrives between decisions. The solution should be a policy that maps each state S_k to a feasible decision x in X(S_k), rather than a single fixed plan.
-</span></code></pre></div>
+<p>The problem is dynamic because decisions are made at multiple decision points and new information arrives between decisions. The solution should be a policy that maps each state <span class="arithmatex">\(S_k\)</span> to a feasible decision <span class="arithmatex">\(x\in X(S_k)\)</span>, rather than a single fixed plan.</p>
 <h3 id="12-static-stochastic-dynamic-and-adaptive">1.2 Static, Stochastic, Dynamic, and Adaptive<a class="headerlink" href="#12-static-stochastic-dynamic-and-adaptive" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
 <p>These words are easy to mix up:</p>
@@ -1260,22 +1259,22 @@ S_k^x = \text{car distribution after assignment}
 </ul>
 <p><strong>Worked example: inventory</strong></p>
 <p>Static stochastic:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Choose order quantity today.
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Demand tomorrow is random.
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>No second chance.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Choose order quantity today.
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Demand tomorrow is random.
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>No second chance.
 </span></code></pre></div>
 <p>Dynamic stochastic:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Choose order quantity today.
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Observe demand.
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Update inventory.
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Order again tomorrow.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Choose order quantity today.
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Observe demand.
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>Update inventory.
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Order again tomorrow.
 </span></code></pre></div>
 <p><strong>Common mistake</strong></p>
 <p>Do not write:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>The problem is dynamic because travel times are uncertain.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>The problem is dynamic because travel times are uncertain.
 </span></code></pre></div>
 <p>Better:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Travel-time uncertainty makes the problem stochastic. The problem is dynamic if the decision maker can adapt decisions later as new travel-time information or requests arrive.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Travel-time uncertainty makes the problem stochastic. The problem is dynamic if the decision maker can adapt decisions later as new travel-time information or requests arrive.
 </span></code></pre></div>
 <h3 id="13-course-roadmap">1.3 Course Roadmap<a class="headerlink" href="#13-course-roadmap" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
@@ -1304,16 +1303,16 @@ S_k^x = \text{car distribution after assignment}
     I --&gt; J["Combined methods"]
     J --&gt; K["Exam preparation"]</code></pre>
 <p><strong>Exam phrase</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>DDM combines information modeling, decision modeling, uncertainty, and sequential decisions. The central challenge is to design a policy that performs well over time when future information is uncertain.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>DDM combines information modeling, decision modeling, uncertainty, and sequential decisions. The central challenge is to design a policy that performs well over time when future information is uncertain.
 </span></code></pre></div>
 <h3 id="14-mental-model-the-business-clock">1.4 Mental Model: The Business Clock<a class="headerlink" href="#14-mental-model-the-business-clock" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
 <p>Think of a dynamic decision problem as a business clock. At every tick, the firm asks three questions:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>What do we know now?
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>What can we do now?
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>What future situation will this create?
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>What do we know now?
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>What can we do now?
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>What future situation will this create?
 </span></code></pre></div>
-<p>The first question is the state <code>S_k</code>. The second question is the feasible decision set <code>X(S_k)</code>. The third question is the future value of the post-decision state <code>S_k^x</code>.</p>
+<p>The first question is the state <span class="arithmatex">\(S_k\)</span>. The second question is the feasible decision set <span class="arithmatex">\(X(S_k)\)</span>. The third question is the future value of the post-decision state <span class="arithmatex">\(S_k^x\)</span>.</p>
 <pre class="mermaid"><code>flowchart LR
     subgraph Now["Now: decision point k"]
         S["State S_k&lt;br/&gt;what the business knows"]:::state
@@ -1347,8 +1346,8 @@ S_k^x = \text{car distribution after assignment}
 \end{aligned}
 \]</div>
 <p>Dynamic view:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Accepting uses scarce evening capacity.
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>If a high-value order arrives later, the company may have to reject it.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Accepting uses scarce evening capacity.
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>If a high-value order arrives later, the company may have to reject it.
 </span></code></pre></div>
 <table>
 <thead>
@@ -1375,7 +1374,7 @@ S_k^x = \text{car distribution after assignment}
 </tbody>
 </table>
 <p>Dynamic decision:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Reject current order if preserving capacity has enough future value.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Reject current order if preserving capacity has enough future value.
 </span></code></pre></div>
 <h3 id="17-course-enriched-roadmap-what-the-slides-are-really-building-toward">1.7 Course-Enriched Roadmap: What The Slides Are Really Building Toward<a class="headerlink" href="#17-course-enriched-roadmap-what-the-slides-are-really-building-toward" title="Permanent link">&para;</a></h3>
 <p><strong>Mental model</strong></p>
@@ -1401,27 +1400,27 @@ S_k \rightarrow x \in X(S_k) \rightarrow S_k^x \rightarrow \omega_{k+1} \rightar
 <tr>
 <td>Observe</td>
 <td>Where are drivers and orders now?</td>
-<td><code>S_k</code></td>
+<td><span class="arithmatex">\(S_k\)</span></td>
 </tr>
 <tr>
 <td>Decide</td>
 <td>Who should go where?</td>
-<td><code>x in X(S_k)</code></td>
+<td><span class="arithmatex">\(x\in X(S_k)\)</span></td>
 </tr>
 <tr>
 <td>Commit</td>
 <td>What changed because of the decision?</td>
-<td><code>S_k^x</code></td>
+<td><span class="arithmatex">\(S_k^x\)</span></td>
 </tr>
 <tr>
 <td>Learn</td>
 <td>What new demand/travel time appeared?</td>
-<td><code>omega_{k+1}</code></td>
+<td><span class="arithmatex">\(\omega_{k+1}\)</span></td>
 </tr>
 <tr>
 <td>Repeat</td>
 <td>What is the next decision situation?</td>
-<td><code>S_{k+1}</code></td>
+<td><span class="arithmatex">\(S_{k+1}\)</span></td>
 </tr>
 </tbody>
 </table>

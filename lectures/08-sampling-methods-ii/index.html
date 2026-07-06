@@ -1135,13 +1135,14 @@
 <p><strong>Intuition</strong></p>
 <p>Sampling Methods II is about using samples inside decision-making. We do not only estimate average performance after the fact. We use sampled futures to choose the current action.</p>
 <p><strong>Formal procedure</strong></p>
-<p>For each candidate decision <code>x</code>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>1. create S_k^x
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>2. sample futures omega^1,...,omega^N
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>3. simulate or optimize decisions in each future
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>4. estimate total cost/reward
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>5. choose the best current x
-</span></code></pre></div>
+<p>For each candidate decision <span class="arithmatex">\(x\)</span>:</p>
+<ol>
+<li>Create <span class="arithmatex">\(S_k^x\)</span>.</li>
+<li>Sample futures <span class="arithmatex">\(\omega^1,\ldots,\omega^N\)</span>.</li>
+<li>Simulate or optimize decisions in each future.</li>
+<li>Estimate total cost/reward.</li>
+<li>Choose the best current <span class="arithmatex">\(x\)</span>.</li>
+</ol>
 <p><strong>Properties</strong></p>
 <ul>
 <li>Future decisions in samples are tentative.</li>
@@ -1152,15 +1153,16 @@
 <p><strong>Intuition</strong></p>
 <p>Rollout improves a base policy by testing first decisions.</p>
 <p>Plain language:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Try each possible first move.
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>After that, use a simple rule.
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Simulate the result.
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Pick the first move that looks best.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Try each possible first move.
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>After that, use a simple rule.
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Simulate the result.
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Pick the first move that looks best.
 </span></code></pre></div>
 <p><strong>Formal expression</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>estimated value of first decision x =
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>R(S_k,x) + average future performance under base policy
-</span></code></pre></div>
+<div class="arithmatex">\[
+\text{estimated value of first decision }x
+=R(S_k,x)+\text{average future performance under the base policy}.
+\]</div>
 <p><strong>Properties</strong></p>
 <ul>
 <li>Requires a base policy.</li>
@@ -1170,19 +1172,19 @@
 </ul>
 <p><strong>Worked example</strong></p>
 <p>Base policy:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>assign closest driver
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>assign closest driver
 </span></code></pre></div>
 <p>Rollout:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>test each current assignment
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>simulate future requests
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>after the first assignment, use closest-driver rule
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>choose the first assignment with lowest average delay
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>test each current assignment
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>simulate future requests
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>after the first assignment, use closest-driver rule
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>choose the first assignment with lowest average delay
 </span></code></pre></div>
 <h3 id="83-multiple-scenario-approach">8.3 Multiple Scenario Approach<a class="headerlink" href="#83-multiple-scenario-approach" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
 <p>MSA samples several future scenarios and chooses a current decision that performs well across them.</p>
 <p><strong>Formal idea</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>minimize average scenario cost
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>minimize average scenario cost
 </span></code></pre></div>
 <p>For <code>N</code> scenarios:</p>
 <div class="arithmatex">\[
@@ -1207,8 +1209,8 @@ x=\arg\min_x \frac{1}{N}\sum_{n=1}^{N}
     D --&gt; E["Implement best first decision"]</code></pre>
 <p><strong>Worked example: sampled current decision</strong></p>
 <p>Decision options:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>x1 = use central driver now
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>x2 = use outer driver now
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>x1 = use central driver now
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>x2 = use outer driver now
 </span></code></pre></div>
 <p>Sampled future costs:</p>
 <table>
@@ -1238,19 +1240,19 @@ x=\arg\min_x \frac{1}{N}\sum_{n=1}^{N}
 </tbody>
 </table>
 <p>Average:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>x1 = (20 + 70 + 80) / 3 = 56.7
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>x2 = (25 + 35 + 40) / 3 = 33.3
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>x1 = (20 + 70 + 80) / 3 = 56.7
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>x2 = (25 + 35 + 40) / 3 = 33.3
 </span></code></pre></div>
 <p>Decision:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>choose x2
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>choose x2
 </span></code></pre></div>
 <h3 id="84-sparse-sampling-and-tree-search">8.4 Sparse Sampling and Tree Search<a class="headerlink" href="#84-sparse-sampling-and-tree-search" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
 <p>Full look-ahead trees are huge. Sparse sampling keeps only a limited number of sampled branches. Monte Carlo tree search is a more advanced form that spends more simulation effort on promising branches.</p>
 <p><strong>Formal idea</strong></p>
 <p>At each state:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sample only m possible next outcomes
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>look ahead only h decision steps
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sample only m possible next outcomes
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>look ahead only h decision steps
 </span></code></pre></div>
 <p>where:</p>
 <ul>
@@ -1286,7 +1288,7 @@ x=\arg\min_x \frac{1}{N}\sum_{n=1}^{N}
 </table>
 <p><strong>DDM exam use</strong></p>
 <p>You usually do not need to implement MCTS. It is enough to say:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Advanced online planning methods approximate the future tree by sampling only part of it and focusing computation on useful decisions.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Advanced online planning methods approximate the future tree by sampling only part of it and focusing computation on useful decisions.
 </span></code></pre></div>
 <h3 id="85-rollout-msa-sparse-sampling-and-tree-search">8.5 Rollout, MSA, Sparse Sampling, and Tree Search<a class="headerlink" href="#85-rollout-msa-sparse-sampling-and-tree-search" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
@@ -1347,19 +1349,19 @@ x=\arg\min_x \frac{1}{N}\sum_{n=1}^{N}
 </table>
 <p><strong>Worked example: sparse look-ahead delivery</strong></p>
 <p>At 5:00 PM, choose whether to keep one driver downtown. A full tree would model every possible future order. Sparse sampling uses only two sampled futures per decision:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>x1 = keep driver downtown
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>sampled costs: 30, 35
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>average = 32.5
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>x2 = send driver to suburb
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>sampled costs: 20, 80
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>average = 50
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>x1 = keep driver downtown
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sampled costs: 30, 35
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>average = 32.5
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>x2 = send driver to suburb
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>sampled costs: 20, 80
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>average = 50
 </span></code></pre></div>
 <p>Decision:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>choose x1 because sampled look-ahead suggests lower expected cost.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>choose x1 because sampled look-ahead suggests lower expected cost.
 </span></code></pre></div>
 <p>Business interpretation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>The suburb trip is attractive in one future, but risky if downtown demand appears.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>The suburb trip is attractive in one future, but risky if downtown demand appears.
 </span></code></pre></div>
 <h3 id="87-slide-enrichment-look-ahead-rollout-msa-and-sparse-sampling">8.7 Slide Enrichment: Look-Ahead, Rollout, MSA, and Sparse Sampling<a class="headerlink" href="#87-slide-enrichment-look-ahead-rollout-msa-and-sparse-sampling" title="Permanent link">&para;</a></h3>
 <p><strong>Mental model</strong></p>

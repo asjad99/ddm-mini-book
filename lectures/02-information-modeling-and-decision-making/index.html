@@ -1221,23 +1221,15 @@ X(S_k),\qquad R(S_k,x),\qquad \text{constraints},\qquad \text{objective},\qquad 
 </tbody>
 </table>
 <p>Decision model:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Decision points:
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  each request or every few minutes
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>State S_k:
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>  time, vehicle locations, open requests, traffic conditions
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>Decision x:
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>  accept/reject, assign vehicle, reposition idle vehicle
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>Reward/cost R(S_k,x):
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>  revenue - pickup delay - travel cost - service penalty
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>Objective:
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>  maximize expected profit or service quality
-</span></code></pre></div>
+<ul>
+<li>Decision points: each request or every few minutes.</li>
+<li>State <span class="arithmatex">\(S_k\)</span>: time, vehicle locations, open requests, traffic conditions.</li>
+<li>Decision <span class="arithmatex">\(x\)</span>: accept/reject, assign vehicle, reposition idle vehicle.</li>
+<li>Reward/cost <span class="arithmatex">\(R(S_k,x)\)</span>: revenue - pickup delay - travel cost - service penalty.</li>
+<li>Objective: maximize expected profit or service quality.</li>
+</ul>
 <p><strong>Exam phrase</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>The information model provides decision-relevant data, predictions, probabilities, and scenarios. The decision model uses this information to define feasible decisions, constraints, rewards or costs, and the objective.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>The information model provides decision-relevant data, predictions, probabilities, and scenarios. The decision model uses this information to define feasible decisions, constraints, rewards or costs, and the objective.
 </span></code></pre></div>
 <h3 id="22-utility-cost-and-expected-performance">2.2 Utility, Cost, and Expected Performance<a class="headerlink" href="#22-utility-cost-and-expected-performance" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
@@ -1317,10 +1309,10 @@ E[C_B] &amp;= 1.0\cdot35 \\
 \end{aligned}
 \]</div>
 <p>Expected-cost decision:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>choose A
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>choose A
 </span></code></pre></div>
 <p>Risk-aware interpretation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>B may still be preferred if late deliveries are very damaging.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>B may still be preferred if late deliveries are very damaging.
 </span></code></pre></div>
 <h3 id="23-the-five-component-sequential-decision-model">2.3 The Five-Component Sequential Decision Model<a class="headerlink" href="#23-the-five-component-sequential-decision-model" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
@@ -1378,35 +1370,36 @@ E[C_B] &amp;= 1.0\cdot35 \\
 </ul>
 <p><strong>Worked example: Trucks &amp; Barges</strong></p>
 <p>State:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>current day, containers in yard, destinations, due dates, known future containers
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>current day, containers in yard, destinations, due dates, known future containers
 </span></code></pre></div>
 <p>Decision:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ship by truck, barge, train, or hold in yard
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ship by truck, barge, train, or hold in yard
 </span></code></pre></div>
 <p>Exogenous information:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>random new arrivals, final clean-up costs
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>random new arrivals, final clean-up costs
 </span></code></pre></div>
 <p>Transition:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>tomorrow&#39;s yard = today&#39;s yard - shipped containers + new arrivals
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>tomorrow&#39;s yard = today&#39;s yard - shipped containers + new arrivals
 </span></code></pre></div>
 <p>Objective:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>minimize expected transport, setup, delay, and clean-up costs
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>minimize expected transport, setup, delay, and clean-up costs
 </span></code></pre></div>
 <h3 id="24-modeling-checklist">2.4 Modeling Checklist<a class="headerlink" href="#24-modeling-checklist" title="Permanent link">&para;</a></h3>
 <p>Use this whenever asked to "model" a problem:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>1. Objective:
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>2. Stakeholders:
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>3. Resources:
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>4. Demand:
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>5. Environment:
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>6. Decision points:
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>7. State S_k:
-</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>8. Feasible decisions X(S_k):
-</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>9. Reward/cost R(S_k,x):
-</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>10. Stochastic information omega_{k+1}:
-</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>11. Transition:
-</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>12. Policy:
-</span></code></pre></div>
+<ol>
+<li>Objective.</li>
+<li>Stakeholders.</li>
+<li>Resources.</li>
+<li>Demand.</li>
+<li>Environment.</li>
+<li>Decision points.</li>
+<li>State <span class="arithmatex">\(S_k\)</span>.</li>
+<li>Feasible decisions <span class="arithmatex">\(X(S_k)\)</span>.</li>
+<li>Reward/cost <span class="arithmatex">\(R(S_k,x)\)</span>.</li>
+<li>Stochastic information <span class="arithmatex">\(\omega_{k+1}\)</span>.</li>
+<li>Transition.</li>
+<li>Policy <span class="arithmatex">\(\pi\)</span>.</li>
+</ol>
 <p><strong>Common mistakes</strong></p>
 <ul>
 <li>Forgetting stakeholders and objective.</li>
@@ -1420,15 +1413,15 @@ E[C_B] &amp;= 1.0\cdot35 \\
 <p>Information is useful only when it can change a decision. A weather forecast, traffic forecast, or demand forecast has business value if it helps the decision maker choose a better action.</p>
 <p><strong>Formal definition</strong></p>
 <p>For reward maximization:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Value of information =
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>expected reward with information - expected reward without information
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Value of information =
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>expected reward with information - expected reward without information
 </span></code></pre></div>
 <p>For cost minimization:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Value of information =
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>expected cost without information - expected cost with information
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Value of information =
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>expected cost without information - expected cost with information
 </span></code></pre></div>
 <p>Translation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Information is valuable when it improves expected business performance.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Information is valuable when it improves expected business performance.
 </span></code></pre></div>
 <pre class="mermaid"><code>flowchart TB
     subgraph NoInfo["Without extra information"]
@@ -1446,10 +1439,10 @@ E[C_B] &amp;= 1.0\cdot35 \\
     classDef value fill:#f5f3ff,stroke:#7c3aed,stroke-width:2px,color:#0f172a;</code></pre>
 <p><strong>Worked example: route decision with traffic forecast</strong></p>
 <p>Without a traffic forecast:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Expected cost of Route A = 30
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>Expected cost of Route B = 34
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>Choose Route A.
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>Expected cost = 30
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Expected cost of Route A = 30
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>Expected cost of Route B = 34
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>Choose Route A.
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>Expected cost = 30
 </span></code></pre></div>
 <p>With a forecast:</p>
 <table>
@@ -1485,7 +1478,7 @@ E[C_B] &amp;= 1.0\cdot35 \\
 30-23.2=6.8
 \]</div>
 <p>Business interpretation:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>The forecast is worth up to 6.8 cost units per decision because it allows the firm to adapt route choice.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>The forecast is worth up to 6.8 cost units per decision because it allows the firm to adapt route choice.
 </span></code></pre></div>
 <p><strong>Approach comparison</strong></p>
 <table>
@@ -1625,7 +1618,7 @@ S_k = (t_k, \text{vehicle positions}, \text{open orders}, \tau(t_k)).
 <p><strong>Common trap</strong></p>
 <p>Do not call a forecast a decision. A forecast of demand is information. Accepting, rejecting, assigning, routing, or repositioning is a decision.</p>
 <p><strong>Chapter source note</strong></p>
-<p>Course basis: DDM slides/tutorials on information models, decision models, and ride-hailing environment/resources/demand. Textbook enrichment: Kochenderfer et al. on expected utility and value of information; Powell on the five-component sequential decision model. In the exam, express the final model using <code>S_k</code>, <code>X(S_k)</code>, <code>R(S_k,x)</code>, <code>omega_{k+1}</code>, and <code>pi</code>.</p>
+<p>Course basis: DDM slides/tutorials on information models, decision models, and ride-hailing environment/resources/demand. Textbook enrichment: Kochenderfer et al. on expected utility and value of information; Powell on the five-component sequential decision model. In the exam, express the final model using <span class="arithmatex">\(S_k\)</span>, <span class="arithmatex">\(X(S_k)\)</span>, <span class="arithmatex">\(R(S_k,x)\)</span>, <span class="arithmatex">\(\omega_{k+1}\)</span>, and <span class="arithmatex">\(\pi\)</span>.</p>
 <hr />
 
 
