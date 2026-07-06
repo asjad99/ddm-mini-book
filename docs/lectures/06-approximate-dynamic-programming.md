@@ -47,7 +47,7 @@ The DDM slides use Powell's policy-class idea.
 | Rolling Horizon Re-Optimization (RHO) | current decision problem | repeatedly optimize current model |
 | Cost Function Approximation (CFA) | objective/constraints | add penalties, incentives, buffers |
 | Look-ahead Models | limited future | simulate or solve a partial future |
-| Value Function Approximation (VFA) | future value | estimate `V(S_k^x)` |
+| Value Function Approximation (VFA) | future value | estimate \(V(S_k^x)\) |
 
 ```mermaid
 flowchart TB
@@ -74,7 +74,7 @@ $$
 \pi_\theta(S_k)=x
 $$
 
-where `theta` is a parameter such as a threshold or weight.
+where \(\theta\) is a parameter such as a threshold or weight.
 
 **Properties**
 
@@ -162,7 +162,7 @@ $$
 
 where:
 
-- `R(S,x)` is the original cost,
+- \(R(S,x)\) is the original cost,
 - `I(S,x)` is an incentive or penalty.
 
 Constraint modification:
@@ -263,11 +263,10 @@ Look-ahead builds a limited future tree or scenario model from the current state
 
 **Formal idea**
 
-```text
-estimated value of x =
-  immediate R(S_k,x)
-  + simulated/optimized value over a limited future
-```
+$$
+\text{estimated value of }x
+= R(S_k,x)+\text{simulated or optimized value over a limited future}.
+$$
 
 **Properties**
 
@@ -287,9 +286,7 @@ estimated value of x =
 
 ### 6.8 ADP Exam Template
 
-```text
-ADP is used because exact dynamic programming is infeasible in large stochastic dynamic problems. ADP approximates parts of the Bellman decision. PFA approximates the policy directly, RHO repeatedly optimizes the current problem, CFA modifies costs or constraints, look-ahead solves a limited future, and VFA approximates future value V(S_k^x).
-```
+ADP is used because exact dynamic programming is infeasible in large stochastic dynamic problems. ADP approximates parts of the Bellman decision. PFA approximates the policy directly, RHO repeatedly optimizes the current problem, CFA modifies costs or constraints, look-ahead solves a limited future, and VFA approximates future value \(V(S_k^x)\).
 
 ### 6.9 Choosing and Comparing ADP Methods
 
@@ -360,11 +357,11 @@ The ADP lecture is organized around a practical question: which part of the impo
 
 | Class | Bellman part approximated | Course-style example | What to say in the exam |
 | --- | --- | --- | --- |
-| PFA | direct mapping `S_k -> x` | knapsack threshold or Trucks & Barges rules | fast and interpretable, but may miss future value |
-| RHO | solves current deterministic problem | current routing/assignment | uses optimization, but `V=0` so it is myopic |
+| PFA | direct mapping \(S_k\to x\) | knapsack threshold or Trucks & Barges rules | fast and interpretable, but may miss future value |
+| RHO | solves current deterministic problem | current routing/assignment | uses optimization, but \(V=0\) so it is myopic |
 | CFA | modifies reward/constraints | reserve capacity, penalize using scarce drivers | practical bias correction, but tuning is hard |
 | Look-ahead | limited future tree/model | MSA for future orders | anticipatory, but computationally expensive |
-| VFA | approximate `V(S_k^x)` | lookup table for time/capacity | learns future value, but needs features and validation |
+| VFA | approximate \(V(S_k^x)\) | lookup table for time/capacity | learns future value, but needs features and validation |
 
 ### 6.11 Tutorial Example: Dynamic Knapsack Across Policy Classes
 
@@ -380,7 +377,7 @@ $$
 \pi_\theta(S_k)=\text{accept if }\frac{\text{money}}{\text{space}}>\theta.
 $$
 
-If `theta=1`, accept offers earning more than 1 money per unit of capacity.
+If \(\theta=1\), accept offers earning more than 1 money per unit of capacity.
 
 **CFA version**
 

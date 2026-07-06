@@ -86,9 +86,7 @@ The best current assignment is not always the best dynamic policy.
 
 **Exam phrase**
 
-```text
-The problem is dynamic because decisions are made at multiple decision points and new information arrives between decisions. The solution should be a policy that maps each state S_k to a feasible decision x in X(S_k), rather than a single fixed plan.
-```
+The problem is dynamic because decisions are made at multiple decision points and new information arrives between decisions. The solution should be a policy that maps each state \(S_k\) to a feasible decision \(x\in X(S_k)\), rather than a single fixed plan.
 
 ### 1.2 Static, Stochastic, Dynamic, and Adaptive
 
@@ -201,7 +199,7 @@ What can we do now?
 What future situation will this create?
 ```
 
-The first question is the state `S_k`. The second question is the feasible decision set `X(S_k)`. The third question is the future value of the post-decision state `S_k^x`.
+The first question is the state \(S_k\). The second question is the feasible decision set \(X(S_k)\). The third question is the future value of the post-decision state \(S_k^x\).
 
 ```mermaid
 flowchart LR
@@ -284,11 +282,11 @@ A parcel company first builds a static route for the whole day. That is a plan. 
 
 | Stage | Business question | DDM object |
 | --- | --- | --- |
-| Observe | Where are drivers and orders now? | `S_k` |
-| Decide | Who should go where? | `x in X(S_k)` |
-| Commit | What changed because of the decision? | `S_k^x` |
-| Learn | What new demand/travel time appeared? | `omega_{k+1}` |
-| Repeat | What is the next decision situation? | `S_{k+1}` |
+| Observe | Where are drivers and orders now? | \(S_k\) |
+| Decide | Who should go where? | \(x\in X(S_k)\) |
+| Commit | What changed because of the decision? | \(S_k^x\) |
+| Learn | What new demand/travel time appeared? | \(\omega_{k+1}\) |
+| Repeat | What is the next decision situation? | \(S_{k+1}\) |
 
 **Common trap**
 

@@ -75,22 +75,11 @@ Information model:
 
 Decision model:
 
-```text
-Decision points:
-  each request or every few minutes
-
-State S_k:
-  time, vehicle locations, open requests, traffic conditions
-
-Decision x:
-  accept/reject, assign vehicle, reposition idle vehicle
-
-Reward/cost R(S_k,x):
-  revenue - pickup delay - travel cost - service penalty
-
-Objective:
-  maximize expected profit or service quality
-```
+- Decision points: each request or every few minutes.
+- State \(S_k\): time, vehicle locations, open requests, traffic conditions.
+- Decision \(x\): accept/reject, assign vehicle, reposition idle vehicle.
+- Reward/cost \(R(S_k,x)\): revenue - pickup delay - travel cost - service penalty.
+- Objective: maximize expected profit or service quality.
 
 **Exam phrase**
 
@@ -252,20 +241,18 @@ minimize expected transport, setup, delay, and clean-up costs
 
 Use this whenever asked to "model" a problem:
 
-```text
-1. Objective:
-2. Stakeholders:
-3. Resources:
-4. Demand:
-5. Environment:
-6. Decision points:
-7. State S_k:
-8. Feasible decisions X(S_k):
-9. Reward/cost R(S_k,x):
-10. Stochastic information omega_{k+1}:
-11. Transition:
-12. Policy:
-```
+1. Objective.
+2. Stakeholders.
+3. Resources.
+4. Demand.
+5. Environment.
+6. Decision points.
+7. State \(S_k\).
+8. Feasible decisions \(X(S_k)\).
+9. Reward/cost \(R(S_k,x)\).
+10. Stochastic information \(\omega_{k+1}\).
+11. Transition.
+12. Policy \(\pi\).
 
 **Common mistakes**
 
@@ -450,6 +437,6 @@ Do not call a forecast a decision. A forecast of demand is information. Acceptin
 
 **Chapter source note**
 
-Course basis: DDM slides/tutorials on information models, decision models, and ride-hailing environment/resources/demand. Textbook enrichment: Kochenderfer et al. on expected utility and value of information; Powell on the five-component sequential decision model. In the exam, express the final model using `S_k`, `X(S_k)`, `R(S_k,x)`, `omega_{k+1}`, and `pi`.
+Course basis: DDM slides/tutorials on information models, decision models, and ride-hailing environment/resources/demand. Textbook enrichment: Kochenderfer et al. on expected utility and value of information; Powell on the five-component sequential decision model. In the exam, express the final model using \(S_k\), \(X(S_k)\), \(R(S_k,x)\), \(\omega_{k+1}\), and \(\pi\).
 
 ---

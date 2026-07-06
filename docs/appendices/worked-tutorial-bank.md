@@ -34,25 +34,25 @@ Decision point:
 whenever a request arrives, or every short planning interval
 ```
 
-State `S_k`:
+State \(S_k\):
 
 ```text
 time of day, vehicle locations, vehicle capacities/battery, open requests, traffic condition, charging-station availability
 ```
 
-Decision `x in X(S_k)`:
+Decision \(x\in X(S_k)\):
 
 ```text
 accept/reject request, assign a vehicle, reposition idle vehicles, send a vehicle to charge
 ```
 
-Post-decision state `S_k^x`:
+Post-decision state \(S_k^x\):
 
 ```text
 vehicle commitments and positions after assignment/repositioning, before the next request or travel-time realization
 ```
 
-Stochastic information `omega_{k+1}`:
+Stochastic information \(\omega_{k+1}\):
 
 ```text
 new requests, cancellations, travel-time realizations, charging-station occupancy
@@ -130,18 +130,16 @@ $$
 | MDP element | Pizza delivery answer |
 | --- | --- |
 | Decision point | each new order, each dispatch opportunity, or every few minutes |
-| State `S_k` | current time, three driver statuses, current routes, open orders, locations, order times |
+| State \(S_k\) | current time, three driver statuses, current routes, open orders, locations, order times |
 | Decision `x` | dispatch now or wait; assign orders to drivers; update routes |
-| Cost `R(S_k,x)` | delay, travel time, lateness penalty, service-quality penalty |
-| Post-decision state `S_k^x` | routes and driver availability after dispatch decision |
-| Stochastic information `omega_{k+1}` | new orders, prep completion, travel-time realization |
+| Cost \(R(S_k,x)\) | delay, travel time, lateness penalty, service-quality penalty |
+| Post-decision state \(S_k^x\) | routes and driver availability after dispatch decision |
+| Stochastic information \(\omega_{k+1}\) | new orders, prep completion, travel-time realization |
 | Objective | minimize expected total delay/cost |
 
 Common mistake:
 
-```text
-Do not put future unknown pizza orders into S_k. Future orders are omega_{k+1}.
-```
+Do not put future unknown pizza orders into \(S_k\). Future orders are \(\omega_{k+1}\).
 
 ### A.4 Trucks & Barges
 
@@ -173,7 +171,7 @@ $$
 \pi_\theta(S_k)=x,
 $$
 
-where `theta` contains thresholds such as urgency cutoff, minimum barge fill, or maximum holding days.
+where \(\theta\) contains thresholds such as urgency cutoff, minimum barge fill, or maximum holding days.
 
 **Worked rule comparison**
 
@@ -255,8 +253,8 @@ If accepting an item gives money `2` and leaves capacity `4`, while rejecting le
 
 | Decision | Current money | Approx future value | Total |
 | --- | ---: | ---: | ---: |
-| accept | 2 | `V_hat(t+1,4)=3` | 5 |
-| reject | 0 | `V_hat(t+1,5)=6` | 6 |
+| accept | 2 | \(\hat{V}(t+1,4)=3\) | 5 |
+| reject | 0 | \(\hat{V}(t+1,5)=6\) | 6 |
 
 VFA rejects because keeping capacity has higher estimated future value.
 

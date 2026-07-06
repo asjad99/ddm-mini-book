@@ -389,6 +389,6 @@ Do not use Hurwicz or minmax regret when the exam gives reliable probabilities a
 
 **Chapter source note**
 
-Course basis: DDM stochasticity slides and tutorial repair-time PDF question. Textbook enrichment: Kochenderfer et al. on probability distributions, expected utility, and risk-aware decision evaluation; Powell on uncertainty modeling. Keep exam language focused on random variables, scenarios, and `omega_{k+1}`.
+Course basis: DDM stochasticity slides and tutorial repair-time PDF question. Textbook enrichment: Kochenderfer et al. on probability distributions, expected utility, and risk-aware decision evaluation; Powell on uncertainty modeling. Keep exam language focused on random variables, scenarios, and \(\omega_{k+1}\).
 
 ---

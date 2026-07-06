@@ -17,11 +17,11 @@ RL is useful when:
 | RL phrase | DDM meaning |
 | --- | --- |
 | agent | decision maker |
-| action | decision `x` |
-| reward | `R(S_k,x)` |
-| state | `S_k` |
-| policy | `pi` |
-| value | future value `V(S_k^x)` or related estimate |
+| action | decision \(x\) |
+| reward | \(R(S_k,x)\) |
+| state | \(S_k\) |
+| policy | \(\pi\) |
+| value | future value \(V(S_k^x)\) or related estimate |
 
 ### 10.2 Exploration and Exploitation
 
@@ -38,16 +38,16 @@ Occasionally preserving the closest driver explores whether that improves future
 
 **Formal epsilon idea**
 
-```text
-with probability 1 - epsilon: choose current best decision
-with probability epsilon: try another feasible decision
-```
+$$
+\begin{aligned}
+\Pr(\text{choose current best}) &= 1-\epsilon,\\
+\Pr(\text{explore another feasible decision}) &= \epsilon.
+\end{aligned}
+$$
 
 Translation:
 
-```text
-epsilon controls how often the policy experiments.
-```
+\(\epsilon\) controls how often the policy experiments.
 
 **Properties**
 
@@ -71,7 +71,7 @@ $$
 
 where:
 
-- `alpha` is the learning rate,
+- \(\alpha\) is the learning rate,
 - the observed target is the new evidence.
 
 **DDM VFA version**
@@ -86,9 +86,7 @@ $$
 
 Old estimate:
 
-```text
-V_hat = 50
-```
+\(\hat{V}=50\).
 
 Observed future value:
 
@@ -98,9 +96,7 @@ Observed future value:
 
 Learning rate:
 
-```text
-alpha = 0.25
-```
+\(\alpha=0.25\).
 
 Update:
 
@@ -149,9 +145,11 @@ $$
 
 Decision:
 
-```text
-choose x with best Q_hat(S_k,x)
-```
+Choose the feasible decision with the largest estimated action value:
+
+$$
+x=\arg\max_{x\in X(S_k)}\hat{Q}(S_k,x).
+$$
 
 Q-learning idea:
 
@@ -174,9 +172,7 @@ learn from the next decision actually taken
 
 **Exam phrase**
 
-```text
-RL methods are relevant because they learn value estimates or policies from experience. In DDM exam answers, however, the problem should still be modeled using S_k, x in X(S_k), R(S_k,x), S_k^x, omega_{k+1}, and the policy pi.
-```
+RL methods are relevant because they learn value estimates or policies from experience. In DDM exam answers, however, the problem should still be modeled using \(S_k\), \(x\in X(S_k)\), \(R(S_k,x)\), \(S_k^x\), \(\omega_{k+1}\), and the policy \(\pi\).
 
 ### 10.6 RL as Learning a Better DDM Policy
 
@@ -199,15 +195,16 @@ flowchart LR
 
 **Formal DDM-friendly action value**
 
-```text
-Q_hat(S_k,x) = estimated total value of choosing decision x in state S_k
-```
+$$
+\hat{Q}(S_k,x)
+= \text{estimated total value of choosing decision }x\text{ in state }S_k.
+$$
 
 Decision rule:
 
-```text
-choose x with best Q_hat(S_k,x)
-```
+$$
+x=\arg\max_{x\in X(S_k)}\hat{Q}(S_k,x).
+$$
 
 Translation:
 
@@ -261,12 +258,12 @@ The slides mention reinforcement learning as a computational method for solving 
 | RL phrase | DDM phrase |
 | --- | --- |
 | environment | stochastic dynamic system |
-| state | `S_k` |
-| action | `x in X(S_k)` |
-| reward | `R(S_k,x)` |
-| transition | `omega_{k+1}` and `S_{k+1}` |
-| value estimate | `V_hat(S_k^x)` or action-value estimate |
-| policy | `pi` |
+| state | \(S_k\) |
+| action | \(x\in X(S_k)\) |
+| reward | \(R(S_k,x)\) |
+| transition | \(\omega_{k+1}\) and \(S_{k+1}\) |
+| value estimate | \(\hat{V}(S_k^x)\) or action-value estimate |
+| policy | \(\pi\) |
 
 **Exploration vs exploitation**
 

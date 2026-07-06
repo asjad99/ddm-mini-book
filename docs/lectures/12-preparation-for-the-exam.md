@@ -4,19 +4,17 @@
 
 Use this template for almost every modeling question:
 
-```text
-Objective:
-Decision points:
-State S_k:
-Feasible decisions x in X(S_k):
-Immediate reward/cost R(S_k,x):
-Post-decision state S_k^x:
-Stochastic information omega_{k+1}:
-Transition probabilities or transition function:
-Policy:
-Why exact DP is or is not feasible:
-Suitable ADP method:
-```
+- Objective.
+- Decision points \(k=0,1,\ldots,K\).
+- State \(S_k\).
+- Feasible decisions \(x\in X(S_k)\).
+- Immediate reward/cost \(R(S_k,x)\).
+- Post-decision state \(S_k^x\).
+- Stochastic information \(\omega_{k+1}\).
+- Transition probabilities \(P(S_{k+1}\mid S_k,x)\) or transition function \(S_{k+1}=S^M(S_k,x,\omega_{k+1})\).
+- Policy \(\pi\).
+- Why exact DP is or is not feasible.
+- Suitable ADP method.
 
 ### 12.2 High-Value Exam Answers
 
@@ -34,9 +32,7 @@ The problem is stochastic because some relevant information, such as demand, tra
 
 **Post-decision state**
 
-```text
-The post-decision state S_k^x separates the deterministic effect of the decision from the stochastic information that arrives afterward.
-```
+The post-decision state \(S_k^x\) separates the deterministic effect of the decision from the stochastic information that arrives afterward.
 
 **ADP**
 
@@ -68,41 +64,37 @@ For RHO:
 
 For VFA:
 
-```text
-1. Identify each post-decision state.
-2. Find its aggregation/features.
-3. Look up or calculate V_hat.
-4. Add immediate R(S_k,x).
-5. Choose best total.
-```
+1. Identify each post-decision state \(S_k^x\).
+2. Find its aggregation or features, such as \(A(S_k^x)\).
+3. Look up or calculate \(\hat{V}(S_k^x)\).
+4. Add immediate \(R(S_k,x)\).
+5. Choose the best total.
 
 ### 12.4 Common Mistakes
 
 | Mistake | Fix |
 | --- | --- |
 | State only includes location | Include time, resources, demand, and environment |
-| Future unknown demand is in the state | Put it in `omega_{k+1}` |
+| Future unknown demand is in the state | Put it in \(\omega_{k+1}\) |
 | One fixed route is called a policy | Policy maps many possible states to decisions |
 | RHO is treated as optimal | Say it is practical but often myopic |
-| VFA is treated as exact | Say `V_hat` is an estimate |
+| VFA is treated as exact | Say \(\hat{V}\) is an estimate |
 | Sampling is treated as exact | Say it approximates expected performance |
 | Supervised learning is treated as decision making | Say it supports the information model |
 | RL notation replaces course notation | Translate back to DDM notation |
 
 ### 12.5 Final Cram Sheet
 
-```text
-DDM = sequential decisions + new information + future consequences.
-Policy = rule mapping states to decisions.
-State S_k = decision-relevant information before decision.
-Post-decision state S_k^x = after decision, before new randomness.
-Bellman = immediate reward/cost + future value.
-ADP = approximate policies when exact DP is too large.
-Sampling = approximate uncertain futures.
-Supervised learning = prediction for information models.
-RL = learning values/policies from experience.
-Combined methods = practical mixtures of prediction, optimization, simulation, and learning.
-```
+- DDM = sequential decisions + new information + future consequences.
+- Policy \(\pi\) = rule mapping states to decisions.
+- State \(S_k\) = decision-relevant information before decision.
+- Post-decision state \(S_k^x\) = after decision, before new randomness.
+- Bellman = immediate \(R(S_k,x)\) + future value \(V(S_k^x)\).
+- ADP = approximate policies when exact DP is too large.
+- Sampling = approximate uncertain futures.
+- Supervised learning = prediction for information models.
+- RL = learning values/policies from experience.
+- Combined methods = practical mixtures of prediction, optimization, simulation, and learning.
 
 ### 12.6 Exam Strategy Diagram
 
@@ -174,15 +166,15 @@ For maximization, replace `min` by `max`.
 
 **Pizza delivery modeling answer**
 
-State `S_k` should include current time, driver routes/availability, and open orders with locations, order times, and pizza quantities. Decision `x` is whether to dispatch drivers and which orders to assign. Post-decision state `S_k^x` updates driver routes and availability after the assignment. Stochastic information `omega_{k+1}` includes new orders, travel times, and preparation completion. The objective is to minimize expected delay, travel cost, and lateness penalties.
+State \(S_k\) should include current time, driver routes/availability, and open orders with locations, order times, and pizza quantities. Decision \(x\) is whether to dispatch drivers and which orders to assign. Post-decision state \(S_k^x\) updates driver routes and availability after the assignment. Stochastic information \(\omega_{k+1}\) includes new orders, travel times, and preparation completion. The objective is to minimize expected delay, travel cost, and lateness penalties.
 
 **Trucks & Barges modeling answer**
 
-Decision points are days. State `S_k` includes day, containers currently in the yard, destinations, due dates, and relevant known future containers. Decisions include shipping by truck, barge, train, or holding. Costs include transport, setup, lateness, and clean-up. Post-decision state is the yard after shipments. Stochastic information includes new arrivals and uncertain final clean-up costs. Objective: minimize expected total cost.
+Decision points are days. State \(S_k\) includes day, containers currently in the yard, destinations, due dates, and relevant known future containers. Decisions include shipping by truck, barge, train, or holding. Costs include transport, setup, lateness, and clean-up. Post-decision state is the yard after shipments. Stochastic information includes new arrivals and uncertain final clean-up costs. Objective: minimize expected total cost.
 
 **Dynamic knapsack policy answer**
 
-A PFA may accept an offer if money divided by space exceeds a threshold. A CFA may reserve capacity for future decision points. A look-ahead method samples future offers and implements only the current decision. A VFA estimates `V_hat(t,b)`, the value of having capacity `b` at time `t`.
+A PFA may accept an offer if money divided by space exceeds a threshold. A CFA may reserve capacity for future decision points. A look-ahead method samples future offers and implements only the current decision. A VFA estimates \(\hat{V}(t,b)\), the value of having capacity \(b\) at time \(t\).
 
 **Common exam traps**
 
@@ -190,7 +182,7 @@ A PFA may accept an offer if money divided by space exceeds a threshold. A CFA m
 - Using future requests inside the current state before they are revealed.
 - Mixing minimization and maximization signs.
 - Calling a forecast a decision.
-- Saying RHO is future-aware without explaining that standard RHO uses `V=0` unless enriched.
+- Saying RHO is future-aware without explaining that standard RHO uses \(V=0\) unless enriched.
 - Giving a generic RL formula when the question asks for DDM notation.
 
 **Chapter source note**
@@ -207,36 +199,19 @@ A same-day delivery company receives orders throughout the day. Drivers have lim
 
 **Formal answer structure**
 
-```text
-Decision points:
-  k = each order arrival or replanning time
-
-State S_k:
-  current time, driver locations, driver capacities, open orders, travel-time information
-
-Decision x in X(S_k):
-  accept/reject orders, assign drivers, dispatch, wait, or reroute
-
-Immediate cost R(S_k,x):
-  travel cost, lateness penalty, rejection penalty, service cost
-
-Post-decision state S_k^x:
-  driver routes/capacities and order list after the decision
-
-Stochastic information omega_{k+1}:
-  new orders, travel-time realizations, cancellations, service times
-
-Objective:
-  minimize expected total cost or maximize expected service/profit
-```
+- Decision points: \(k=\) each order arrival or replanning time.
+- State \(S_k\): current time, driver locations, driver capacities, open orders, travel-time information.
+- Decision \(x\in X(S_k)\): accept/reject orders, assign drivers, dispatch, wait, or reroute.
+- Immediate cost \(R(S_k,x)\): travel cost, lateness penalty, rejection penalty, service cost.
+- Post-decision state \(S_k^x\): driver routes/capacities and order list after the decision.
+- Stochastic information \(\omega_{k+1}\): new orders, travel-time realizations, cancellations, service times.
+- Objective: minimize expected total cost or maximize expected service/profit.
 
 **Worked response**
 
-```text
-The problem is dynamic because decisions are made repeatedly during the day and each decision changes future driver availability and capacity. It is stochastic because future orders and travel times are unknown when the current decision is made. A suitable model is an MDP with state S_k containing time, driver locations, capacities, and open orders; feasible decisions x in X(S_k) such as assignment, dispatching, waiting, or rejection; immediate cost R(S_k,x); post-decision state S_k^x; stochastic information omega_{k+1}; and an expected total-cost objective.
+The problem is dynamic because decisions are made repeatedly during the day and each decision changes future driver availability and capacity. It is stochastic because future orders and travel times are unknown when the current decision is made. A suitable model is an MDP with state \(S_k\) containing time, driver locations, capacities, and open orders; feasible decisions \(x\in X(S_k)\) such as assignment, dispatching, waiting, or rejection; immediate cost \(R(S_k,x)\); post-decision state \(S_k^x\); stochastic information \(\omega_{k+1}\); and an expected total-cost objective.
 
 Exact dynamic programming is infeasible because the state, decision, and information spaces are large. A practical ADP approach is RHO with CFA: solve the current assignment/routing problem, but add penalties for using scarce flexible drivers or overcommitting capacity. If simulation is available, look-ahead or VFA can further improve anticipation of future demand.
-```
 
 **Properties of a high-scoring answer**
 

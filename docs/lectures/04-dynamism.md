@@ -6,13 +6,14 @@
 
 Dynamism means decisions are connected through time. You choose now, the system changes, new information arrives, and you choose again.
 
-```text
-decision -> information -> decision -> information -> decision
-```
+$$
+\text{decision}\rightarrow\text{information}\rightarrow
+\text{decision}\rightarrow\text{information}\rightarrow\text{decision}
+$$
 
 **Formal definition**
 
-At decision point `k`:
+At decision point \(k\):
 
 $$
 S_k \rightarrow x \rightarrow S_k^x \rightarrow \omega_{k+1} \rightarrow S_{k+1}
@@ -45,13 +46,11 @@ Exogenous means outside your control. Endogenous means caused by your decisions.
 
 **Formal distinction**
 
-```text
 Endogenous change:
-  S_k and x determine the controlled part of S_k^x
+\(S_k\) and \(x\) determine the controlled part of \(S_k^x\).
 
 Exogenous change:
-  omega_{k+1} determines the random part of S_{k+1}
-```
+\(\omega_{k+1}\) determines the random part of \(S_{k+1}\).
 
 Examples:
 
@@ -149,11 +148,9 @@ The dynamic problem should be solved by a policy because the decision maker need
 
 Most mistakes in DDM modeling are timing mistakes. Students accidentally put future unknown demand into the current state, or they use information before it is revealed.
 
-```text
-Before decision: state S_k
-After decision: post-decision state S_k^x
-After uncertainty: next state S_{k+1}
-```
+- Before decision: state \(S_k\).
+- After decision: post-decision state \(S_k^x\).
+- After uncertainty: next state \(S_{k+1}\).
 
 ```mermaid
 flowchart LR
@@ -179,33 +176,23 @@ flowchart LR
 
 At 6:00 PM:
 
-```text
-S_k includes known open orders, current drivers, current restaurant prep status, and current time.
-```
+\(S_k\) includes known open orders, current drivers, current restaurant prep status, and current time.
 
 Decision:
 
-```text
-x = send driver A to restaurant R now
-```
+\(x=\text{send driver A to restaurant R now}\).
 
 Post-decision state:
 
-```text
-S_k^x records that driver A is committed and en route.
-```
+\(S_k^x\) records that driver A is committed and en route.
 
 New information:
 
-```text
-omega_{k+1} = a new order arrives, actual prep time is updated, travel time is realized
-```
+\(\omega_{k+1}=\) a new order arrives, actual prep time is updated, and travel time is realized.
 
 Next state:
 
-```text
-S_{k+1} includes the updated driver position and the new order.
-```
+\(S_{k+1}\) includes the updated driver position and the new order.
 
 **Approach comparison: replanning frequency**
 
@@ -276,6 +263,6 @@ The problem is dynamic because decisions occur repeatedly and each decision chan
 
 **Chapter source note**
 
-Course basis: DDM dynamism slides, exogenous/endogenous process discussion, and pizza delivery tutorial state. Textbook enrichment: Powell's decision-information-decision framing for sequential decisions. In exam answers, make the timing of `S_k`, `x`, `S_k^x`, `omega_{k+1}`, and `S_{k+1}` explicit.
+Course basis: DDM dynamism slides, exogenous/endogenous process discussion, and pizza delivery tutorial state. Textbook enrichment: Powell's decision-information-decision framing for sequential decisions. In exam answers, make the timing of \(S_k\), \(x\), \(S_k^x\), \(\omega_{k+1}\), and \(S_{k+1}\) explicit.
 
 ---

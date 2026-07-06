@@ -291,9 +291,7 @@ Exact DP is not a practical solution method for the real system.
 
 ### 5.5 Exam Template
 
-```text
-An MDP model should define decision points, state S_k, feasible decisions x in X(S_k), immediate reward/cost R(S_k,x), post-decision state S_k^x, stochastic information omega_{k+1}, transition probabilities P, and the objective. Exact dynamic programming evaluates immediate reward/cost plus future value, but for realistic problems the state, decision, and information spaces become too large, motivating ADP.
-```
+An MDP model should define decision points, state \(S_k\), feasible decisions \(x\in X(S_k)\), immediate reward/cost \(R(S_k,x)\), post-decision state \(S_k^x\), stochastic information \(\omega_{k+1}\), transition probabilities \(P\), and the objective. Exact dynamic programming evaluates immediate reward/cost plus future value, but for realistic problems the state, decision, and information spaces become too large, motivating ADP.
 
 ### 5.6 Bellman as a Business Balance Sheet
 
@@ -331,13 +329,13 @@ flowchart TB
 
 **Worked example: inventory with terminal penalty**
 
-An inventory manager decides whether to order `x = 0` or `x = 5` units before the final day. Ordering costs 2 per unit. If inventory is short at the end, shortage penalty is 8 per missing unit.
+An inventory manager decides whether to order \(x=0\) or \(x=5\) units before the final day. Ordering costs 2 per unit. If inventory is short at the end, shortage penalty is 8 per missing unit.
 
 Current inventory:
 
-```text
-S_k = 3 units
-```
+$$
+S_k=3\text{ units}
+$$
 
 Demand tomorrow has two possibilities:
 
@@ -346,31 +344,33 @@ Demand tomorrow has two possibilities:
 | 4 | 0.5 |
 | 8 | 0.5 |
 
-Decision `x = 0`:
+Decision \(x=0\):
 
-```text
-order cost = 0
-shortage if demand 4 = 1 -> penalty 8
-shortage if demand 8 = 5 -> penalty 40
-expected terminal penalty = 0.5*8 + 0.5*40 = 24
-total expected cost = 24
-```
+$$
+\begin{aligned}
+\text{order cost} &= 0,\\
+\text{shortage if demand is }4 &= 1 \Rightarrow \text{penalty }8,\\
+\text{shortage if demand is }8 &= 5 \Rightarrow \text{penalty }40,\\
+\text{expected terminal penalty} &= 0.5(8)+0.5(40)=24,\\
+\text{total expected cost} &= 24.
+\end{aligned}
+$$
 
-Decision `x = 5`:
+Decision \(x=5\):
 
-```text
-order cost = 5*2 = 10
-inventory after order = 8
-shortage if demand 4 = 0
-shortage if demand 8 = 0
-total expected cost = 10
-```
+$$
+\begin{aligned}
+\text{order cost} &= 5(2)=10,\\
+\text{inventory after order} &= 8,\\
+\text{shortage if demand is }4 &= 0,\\
+\text{shortage if demand is }8 &= 0,\\
+\text{total expected cost} &= 10.
+\end{aligned}
+$$
 
 Decision:
 
-```text
-order 5 units because 10 < 24
-```
+Order 5 units because \(10<24\).
 
 ### 5.7 Slide Worked Example: Parcel Replenishment Recursion
 
@@ -385,11 +385,11 @@ The MDP recursion example in the slides is about a vehicle with limited fill lev
 | Component | Example content |
 | --- | --- |
 | Decision point `k` | before visiting the next customer |
-| State `S_k` | current position and fill level |
+| State \(S_k\) | current position and fill level |
 | Decision `x` | go next (`N`) or replenish at depot (`A`) |
-| Reward/cost `R(S_k,x)` | travel time or penalty |
-| Post-decision state `S_k^x` | position/fill after the chosen action before demand is realized |
-| `omega_{k+1}` | customer demand realization |
+| Reward/cost \(R(S_k,x)\) | travel time or penalty |
+| Post-decision state \(S_k^x\) | position/fill after the chosen action before demand is realized |
+| \(\omega_{k+1}\) | customer demand realization |
 | Transition | updated position and fill level |
 
 **Formal Bellman calculation**
@@ -400,7 +400,7 @@ $$
 V(S_k)=\min_{x\in X(S_k)}\left[R(S_k,x)+V(S_k^x)\right].
 $$
 
-If demand has two equally likely outcomes after `S_k^x`, then:
+If demand has two equally likely outcomes after \(S_k^x\), then:
 
 $$
 V(S_k^x)=0.5V(S_{k+1}^{low})+0.5V(S_{k+1}^{high}).
@@ -408,7 +408,7 @@ $$
 
 **Small numeric version**
 
-Suppose state `S_k=(position 1, fill 2)`.
+Suppose state \(S_k=(\text{position }1,\text{ fill }2)\).
 
 | Decision | Immediate travel cost | Possible next values | Expected future value | Total |
 | --- | ---: | --- | ---: | ---: |

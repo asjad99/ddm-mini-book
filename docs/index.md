@@ -43,9 +43,9 @@ The main course notation is:
 | Post-decision state | \(S_k^x\) | State after the decision, before new randomness |
 | New information | \(\omega_{k+1}\) | Random information revealed after the decision |
 | Transition probability | \(P:\mathcal{S}\times X\times\mathcal{S}\rightarrow[0,1]\) | Probability of moving from one state to another |
-| Value function | `V(S_k^x)` | Expected future reward/cost from a post-decision state |
-| Approximate value | `V_hat(S_k^x)` | Estimated future value when exact value is infeasible |
-| Policy | `pi` | A rule that maps states to decisions |
+| Value function | \(V(S_k^x)\) | Expected future reward/cost from a post-decision state |
+| Approximate value | \(\hat{V}(S_k^x)\) | Estimated future value when exact value is infeasible |
+| Policy | \(\pi\) | A rule that maps states to decisions |
 
 The core loop:
 

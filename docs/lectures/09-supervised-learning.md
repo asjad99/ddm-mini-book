@@ -157,9 +157,9 @@ Good prediction is not the final goal. The final goal is better decisions.
 
 **Formal pipeline**
 
-```text
-features z -> prediction f(z) -> state S_k -> decision x in X(S_k)
-```
+$$
+z \rightarrow f(z) \rightarrow S_k \rightarrow x\in X(S_k)
+$$
 
 **Properties**
 
@@ -233,10 +233,12 @@ $$
 
 Decision use:
 
-```text
-S_k includes y_hat
-x = pi(S_k)
-```
+$$
+\begin{aligned}
+S_k &\text{ includes } \hat{y},\\
+x &= \pi(S_k).
+\end{aligned}
+$$
 
 Translation:
 
@@ -284,7 +286,7 @@ $$
 \hat y=f_\theta(z).
 $$
 
-Business translation: the model turns observed features into a forecast used in `S_k`, `omega_{k+1}`, or transition probabilities.
+Business translation: the model turns observed features into a forecast used in \(S_k\), \(\omega_{k+1}\), or transition probabilities.
 
 **Worked example: travel-time prediction**
 
@@ -304,7 +306,7 @@ $$
 
 **Decision consequence**
 
-A better travel-time forecast can change the route selected by the decision model. But the forecast is still not the decision. The decision remains `x in X(S_k)`.
+A better travel-time forecast can change the route selected by the decision model. But the forecast is still not the decision. The decision remains \(x\in X(S_k)\).
 
 ### 9.9 Validation For Decision Use
 
@@ -325,6 +327,6 @@ Supervised learning supports DDM by estimating uncertain quantities for the info
 
 **Chapter source note**
 
-Course basis: DDM information-modeling slides and supervised-learning lecture topic. Textbook enrichment: Powell on online learning, lookup tables, aggregation, and learning functions; Kochenderfer et al. on parameter learning and prediction as decision support. Supervised learning supports `S_k` and `omega_{k+1}`; it does not replace the decision model.
+Course basis: DDM information-modeling slides and supervised-learning lecture topic. Textbook enrichment: Powell on online learning, lookup tables, aggregation, and learning functions; Kochenderfer et al. on parameter learning and prediction as decision support. Supervised learning supports \(S_k\) and \(\omega_{k+1}\); it does not replace the decision model.
 
 ---

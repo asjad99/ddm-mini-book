@@ -29,9 +29,9 @@ $$
 
 where:
 
-- `N` is the number of samples,
-- `omega^n` is sampled future `n`,
-- `F(x,omega^n)` is the performance of decision `x` in that future.
+- \(N\) is the number of samples,
+- \(\omega^n\) is sampled future \(n\),
+- \(F(x,\omega^n)\) is the performance of decision \(x\) in that future.
 
 **Properties**
 
@@ -110,15 +110,13 @@ Sampling requires an information model. You need a way to generate possible futu
 
 **Formal process**
 
-```text
-omega^n ~ information model
-```
+$$
+\omega^n \sim \text{information model}
+$$
 
 Translation:
 
-```text
 Sample future information from the assumed distribution or simulator.
-```
 
 **Properties**
 
@@ -248,7 +246,7 @@ $$
 \mathbb{E}[F(x,\omega)] \approx \frac{1}{N}\sum_{n=1}^{N}F(x,\omega^n).
 $$
 
-`N` is the number of sampled scenarios. `omega^n` is scenario `n`.
+`N` is the number of sampled scenarios. \(\omega^n\) is scenario `n`.
 
 **Worked example: choosing a delivery route**
 
@@ -282,7 +280,7 @@ Choose B by sampled expected cost.
 
 In the slides, sampling is not just a statistics trick. It supports information models used inside decision models. For example:
 
-| Business system | Sampled information `omega` | Decision supported |
+| Business system | Sampled information \(\omega\) | Decision supported |
 | --- | --- | --- |
 | Ride-hailing | future requests by zone/time | reposition idle vehicles |
 | Repair service | service duration | schedule buffers |

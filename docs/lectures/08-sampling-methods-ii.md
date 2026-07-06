@@ -8,15 +8,13 @@ Sampling Methods II is about using samples inside decision-making. We do not onl
 
 **Formal procedure**
 
-For each candidate decision `x`:
+For each candidate decision \(x\):
 
-```text
-1. create S_k^x
-2. sample futures omega^1,...,omega^N
-3. simulate or optimize decisions in each future
-4. estimate total cost/reward
-5. choose the best current x
-```
+1. Create \(S_k^x\).
+2. Sample futures \(\omega^1,\ldots,\omega^N\).
+3. Simulate or optimize decisions in each future.
+4. Estimate total cost/reward.
+5. Choose the best current \(x\).
 
 **Properties**
 
@@ -41,10 +39,10 @@ Pick the first move that looks best.
 
 **Formal expression**
 
-```text
-estimated value of first decision x =
-R(S_k,x) + average future performance under base policy
-```
+$$
+\text{estimated value of first decision }x
+=R(S_k,x)+\text{average future performance under the base policy}.
+$$
 
 **Properties**
 

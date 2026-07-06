@@ -13,7 +13,7 @@
 | Information modeling | descriptive/predictive/prescriptive analytics, floating-car data, travel-time matrices, aggregation, normalization, clustering, spatial/temporal validation |
 | Stochasticity | certainty/risk/uncertainty, stochastic vs quasi-stochastic modeling, Monte Carlo objective approximation, expected value-variance, constraint penalties, Hurwicz, minmax regret |
 | Dynamism | static vs dynamic planning, exogenous information process, endogenous decision process, urban delivery and traffic-management case |
-| MDPs | `S_k`, `x in X(S_k)`, `R(S_k,x)`, `S_k^x`, `omega_{k+1}`, `P`, Bellman recursion, parcel replenishment example, curses of dimensionality |
+| MDPs | \(S_k\), \(x\in X(S_k)\), \(R(S_k,x)\), \(S_k^x\), \(\omega_{k+1}\), `P`, Bellman recursion, parcel replenishment example, curses of dimensionality |
 | ADP | policy classes from Powell framing: PFA, RHO, CFA, look-ahead, VFA |
 | VFA/combined methods | lookup tables, aggregation to features, exploration/exploitation, rollout plus VFA, limited look-ahead horizon plus terminal value |
 

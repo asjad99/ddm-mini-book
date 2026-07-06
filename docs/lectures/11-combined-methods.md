@@ -97,12 +97,14 @@ A policy is only useful if it performs well under realistic conditions. Validati
 
 **Formal evaluation**
 
-For policy `pi`, simulate `N` sample paths:
+For policy \(\pi\), simulate \(N\) sample paths:
 
-```text
-estimated performance =
-(1/N) * sum_{n=1}^N total cost of policy pi in sample path n
-```
+$$
+\widehat{J}(\pi)
+=\frac{1}{N}\sum_{n=1}^{N}J^n(\pi),
+$$
+
+where \(J^n(\pi)\) is the total cost of policy \(\pi\) in sample path \(n\).
 
 **Properties**
 
@@ -236,7 +238,7 @@ Business translation: the system explicitly simulates the near future and uses a
 
 **Numeric illustration**
 
-| Current decision | Immediate cost | Two-step sampled future | Terminal `V_hat` | Total |
+| Current decision | Immediate cost | Two-step sampled future | Terminal \(\hat{V}\) | Total |
 | --- | ---: | ---: | ---: | ---: |
 | Use central vehicle | 4 | 18 | 20 | 42 |
 | Use outer vehicle | 7 | 20 | 8 | 35 |

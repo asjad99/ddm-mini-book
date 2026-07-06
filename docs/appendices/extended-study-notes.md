@@ -12,7 +12,7 @@ In static business analysis, we often ask whether a decision is good immediately
 
 **Formal definition**
 
-For a policy `pi`, total performance over a finite horizon is:
+For a policy \(\pi\), total performance over a finite horizon is:
 
 $$
 \operatorname{Total}(\pi)
@@ -21,8 +21,8 @@ $$
 
 where:
 
-- `X^pi(S_k)` means the decision selected by policy `pi` in state `S_k`,
-- `E[...]` averages over random future information.
+- \(X^\pi(S_k)\) means the decision selected by policy \(\pi\) in state \(S_k\),
+- \(\mathbb{E}[\cdot]\) averages over random future information.
 
 Translation:
 
@@ -60,9 +60,9 @@ DDM models can support human decisions or automate decisions. Business students 
 
 **Formal structure**
 
-```text
-data -> state S_k -> policy pi -> decision recommendation x
-```
+$$
+\text{data}\rightarrow S_k\rightarrow \pi(S_k)\rightarrow x
+$$
 
 **Properties**
 
@@ -142,15 +142,15 @@ Granularity means how detailed the model is. A city can be modeled by exact GPS 
 
 Fine state:
 
-```text
-S_k = exact vehicle coordinates, exact customer coordinates, exact routes
-```
+$$
+S_k=(\text{exact vehicle coordinates},\ \text{exact customer coordinates},\ \text{exact routes})
+$$
 
 Aggregated state:
 
-```text
-S_k = number of vehicles by zone, number of requests by zone, time period
-```
+$$
+S_k=(\text{vehicles by zone},\ \text{requests by zone},\ \text{time period})
+$$
 
 **Properties**
 
@@ -243,15 +243,15 @@ means demand turned out to be 12.
 
 - Before observation, use uppercase or descriptive random notation.
 - After observation, use realized value.
-- In DDM, `omega_{k+1}` can contain several random variables at once.
+- In DDM, \(\omega_{k+1}\) can contain several random variables at once.
 
 **Worked example**
 
-```text
-omega_{k+1} = (new orders, travel-time realizations, driver availability changes)
-```
+$$
+\omega_{k+1}=(\text{new orders},\ \text{travel-time realizations},\ \text{driver availability changes})
+$$
 
-This single symbol represents all new exogenous information after decision `k`.
+This single symbol represents all new exogenous information after decision \(k\).
 
 ### 13.4 Lecture 4 Deep Dive: Dynamism
 
@@ -312,11 +312,11 @@ Dynamic decisions differ in how much they commit the future. Some decisions are 
 
 **Formal idea**
 
-If decision `x` changes the feasible set later:
+If decision \(x\) changes the feasible set later:
 
-```text
-X(S_{k+1}) depends on x
-```
+$$
+X(S_{k+1})\ \text{depends on }x.
+$$
 
 Translation:
 
@@ -378,12 +378,14 @@ $$
 
 Inventory:
 
-```text
-S_k = current inventory
-x = order quantity
-D_{k+1} = random demand
-S_{k+1} = S_k + x - D_{k+1}
-```
+$$
+\begin{aligned}
+S_k &= \text{current inventory},\\
+x &= \text{order quantity},\\
+D_{k+1} &= \text{random demand},\\
+S_{k+1} &= S_k+x-D_{k+1}.
+\end{aligned}
+$$
 
 If inventory cannot be negative:
 
@@ -475,15 +477,15 @@ ADP methods are useful because they simplify. Simplification creates error.
 
 True value:
 
-```text
+$$
 V(S_k^x)
-```
+$$
 
 Approximate value:
 
-```text
-V_hat(S_k^x)
-```
+$$
+\hat{V}(S_k^x)
+$$
 
 Approximation error:
 
@@ -507,13 +509,13 @@ One simulation run is only one possible future. Many runs give a more reliable e
 
 **Formal estimate**
 
-For policy `pi`:
+For policy \(\pi\):
 
 $$
 \hat J(\pi)=\frac{1}{N}\sum_{n=1}^{N}J^n(\pi)
 $$
 
-where `J^n(pi)` is total cost in sample path `n`.
+where \(J^n(\pi)\) is total cost in sample path `n`.
 
 **Properties**
 
@@ -705,9 +707,9 @@ RL and DDM methods learn what you reward. If the reward is badly designed, the p
 
 **Formal reward**
 
-```text
-R(S_k,x) = revenue - operating cost - delay penalty - rejection penalty
-```
+$$
+R(S_k,x)=\text{revenue}-\text{operating cost}-\text{delay penalty}-\text{rejection penalty}
+$$
 
 **Properties**
 
@@ -727,13 +729,11 @@ Exploring in the real world can be expensive. Simulation allows policies to lear
 
 **Formal learning loop**
 
-```text
-simulate S_k
-choose x
-observe R(S_k,x) and S_{k+1}
-update value/policy estimate
-repeat
-```
+1. Simulate \(S_k\).
+2. Choose \(x\).
+3. Observe \(R(S_k,x)\) and \(S_{k+1}\).
+4. Update the value or policy estimate.
+5. Repeat.
 
 **Properties**
 
@@ -757,9 +757,10 @@ A real DDM system has layers:
 
 **Formal flow**
 
-```text
-data -> S_k -> pi(S_k) -> x -> S_k^x -> omega_{k+1} -> evaluation
-```
+$$
+\text{data}\rightarrow S_k\rightarrow \pi(S_k)\rightarrow x
+\rightarrow S_k^x\rightarrow \omega_{k+1}\rightarrow \text{evaluation}
+$$
 
 **Properties**
 
@@ -835,9 +836,7 @@ Use a three-part structure:
 
 Example answer:
 
-```text
-RHO repeatedly solves the current optimization problem and is practical when existing static models are available, but it may be myopic. CFA modifies the cost function or constraints to preserve future flexibility, but its penalties or buffers must be tuned. VFA approximates the future value V(S_k^x), making decisions more anticipatory, but it requires data, features, and validation.
-```
+RHO repeatedly solves the current optimization problem and is practical when existing static models are available, but it may be myopic. CFA modifies the cost function or constraints to preserve future flexibility, but its penalties or buffers must be tuned. VFA approximates the future value \(V(S_k^x)\), making decisions more anticipatory, but it requires data, features, and validation.
 
 #### Subtopic: how to answer calculation questions
 
@@ -884,10 +883,10 @@ The DDM slides often show pictures, cases, and operational stories before giving
 | Story phrase | DDM translation |
 | --- | --- |
 | "we observe traffic speeds" | information model |
-| "orders arrive during the day" | stochastic information `omega_{k+1}` |
-| "the dispatcher decides" | decision `x in X(S_k)` |
-| "drivers become unavailable" | post-decision state `S_k^x` |
-| "new requests appear" | transition to `S_{k+1}` |
+| "orders arrive during the day" | stochastic information \(\omega_{k+1}\) |
+| "the dispatcher decides" | decision \(x\in X(S_k)\) |
+| "drivers become unavailable" | post-decision state \(S_k^x\) |
+| "new requests appear" | transition to \(S_{k+1}\) |
 | "minimize total delay" | objective |
 
 **Example: floating-car data**
@@ -922,11 +921,12 @@ $$
 
 In words:
 
-```text
-state now -> decision effect -> random future information -> next state
-```
+$$
+\text{state now}\rightarrow\text{decision effect}\rightarrow
+\text{random future information}\rightarrow\text{next state}
+$$
 
-This makes Bellman calculations cleaner because the future value can be attached to `S_k^x`.
+This makes Bellman calculations cleaner because the future value can be attached to \(S_k^x\).
 
 ### 13.15 Course Add-On: How ADP Methods Fail
 
