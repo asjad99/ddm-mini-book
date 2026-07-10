@@ -240,13 +240,13 @@ In stochastic decision making, the ideal objective often contains an expectation
 
 **Formal definition**
 
-For a fixed decision `x`:
+For a fixed decision \(x\):
 
 $$
 \mathbb{E}[F(x,\omega)] \approx \frac{1}{N}\sum_{n=1}^{N}F(x,\omega^n).
 $$
 
-`N` is the number of sampled scenarios. \(\omega^n\) is scenario `n`.
+\(N\) is the number of sampled scenarios. \(\omega^n\) is scenario \(n\).
 
 **Worked example: choosing a delivery route**
 

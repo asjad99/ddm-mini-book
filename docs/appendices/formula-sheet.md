@@ -139,7 +139,7 @@ $$
 \hat V(S_k^x)\approx \hat V(A(S_k^x))
 $$
 
-where \(A(S_k^x)\) is a smaller feature vector such as `(time, remaining capacity)`.
+where \(A(S_k^x)\) is a smaller feature vector such as \((\text{time},\ \text{remaining capacity})\).
 
 
 VFA update:

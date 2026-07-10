@@ -82,7 +82,7 @@ A service-time density is nonnegative, often right-skewed, and characterized by 
 
 **Worked buffer calculation**
 
-Suppose service time `T` has:
+Suppose service time \(T\) has:
 
 | Time | Probability |
 | ---: | ---: |
@@ -131,7 +131,7 @@ $$
 | --- | --- |
 | Decision point | each new order, each dispatch opportunity, or every few minutes |
 | State \(S_k\) | current time, three driver statuses, current routes, open orders, locations, order times |
-| Decision `x` | dispatch now or wait; assign orders to drivers; update routes |
+| Decision \(x\) | dispatch now or wait; assign orders to drivers; update routes |
 | Cost \(R(S_k,x)\) | delay, travel time, lateness penalty, service-quality penalty |
 | Post-decision state \(S_k^x\) | routes and driver availability after dispatch decision |
 | Stochastic information \(\omega_{k+1}\) | new orders, prep completion, travel-time realization |

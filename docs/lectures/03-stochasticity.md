@@ -159,8 +159,8 @@ $$
 
 where:
 
-- `q >= 0` is a risk weight,
-- larger `q` means the decision maker dislikes variability more.
+- \(q\ge 0\) is a risk weight,
+- larger \(q\) means the decision maker dislikes variability more.
 
 Penalty for violating an uncertain constraint:
 
@@ -312,7 +312,7 @@ $$
 \text{score}(x)=\mathbb{E}[F(x,\omega)] + q\,\mathrm{Var}(F(x,\omega)).
 $$
 
-`q` is the manager's risk weight. If `q=0`, the manager only cares about average cost. If `q` is large, the manager strongly dislikes unstable outcomes.
+\(q\) is the manager's risk weight. If \(q=0\), the manager only cares about average cost. If \(q\) is large, the manager strongly dislikes unstable outcomes.
 
 **Constraint-violation penalty**
 
@@ -349,7 +349,7 @@ $$
 H(x)=(1-\lambda)\cdot \text{worst}(x)+\lambda\cdot \text{best}(x), \quad 0\le \lambda \le 1.
 $$
 
-Translation: `lambda` controls optimism. A high value puts more weight on the best case; a low value puts more weight on the worst case.
+Translation: \(\lambda\) controls optimism. A high value puts more weight on the best case; a low value puts more weight on the worst case.
 
 **Minmax regret**
 

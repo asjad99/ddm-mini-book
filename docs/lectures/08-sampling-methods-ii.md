@@ -80,7 +80,7 @@ MSA samples several future scenarios and chooses a current decision that perform
 minimize average scenario cost
 ```
 
-For `N` scenarios:
+For \(N\) scenarios:
 
 $$
 x=\arg\min_x \frac{1}{N}\sum_{n=1}^{N}
@@ -153,8 +153,8 @@ look ahead only h decision steps
 
 where:
 
-- `m` is branching sample size,
-- `h` is horizon depth.
+- \(m\) is branching sample size,
+- \(h\) is horizon depth.
 
 **Properties**
 

@@ -160,7 +160,7 @@ $$
 V(S_k)=\min_{x\in X(S_k)}\left[R(S_k,x)+V(S_k^x)\right].
 $$
 
-For maximization, replace `min` by `max`.
+For maximization, replace \(\min\) by \(\max\).
 
 ### 12.8 Exam Answer Templates From Tutorials
 

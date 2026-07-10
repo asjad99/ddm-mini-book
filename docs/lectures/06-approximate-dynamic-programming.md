@@ -163,7 +163,7 @@ $$
 where:
 
 - \(R(S,x)\) is the original cost,
-- `I(S,x)` is an incentive or penalty.
+- \(I(S,x)\) is an incentive or penalty.
 
 Constraint modification:
 

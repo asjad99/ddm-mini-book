@@ -280,7 +280,7 @@ The overview slides place supervised learning on the information-model side of b
 
 **Formal prediction model**
 
-Let `z` be features available before the decision, such as time, location, weather, or historical demand. Let `y` be the outcome to predict.
+Let \(z\) be features available before the decision, such as time, location, weather, or historical demand. Let \(y\) be the outcome to predict.
 
 $$
 \hat y=f_\theta(z).
@@ -296,7 +296,7 @@ Business translation: the model turns observed features into a forecast used in 
 | Location | downtown link |
 | Weather | rain |
 | Historical speed cluster | rush-hour pattern |
-| Target `y` | travel time on the link |
+| Target \(y\) | travel time on the link |
 
 The prediction becomes part of the information model:
 

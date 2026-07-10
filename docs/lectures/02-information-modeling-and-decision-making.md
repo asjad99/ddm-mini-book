@@ -362,7 +362,7 @@ The travel-time case in the slides is a perfect example of why information model
 
 **Formal representation**
 
-Let `tau_ij(t)` be the travel time from location `i` to location `j` if the vehicle starts at time `t`.
+Let \(\tau_{ij}(t)\) be the travel time from location \(i\) to location \(j\) if the vehicle starts at time \(t\).
 
 A static model uses:
 
@@ -401,7 +401,7 @@ A static model may produce one route for all start times. A time-dependent model
 
 **Exam phrasing**
 
-A strong answer says: the information model provides time-dependent travel times `tau_ij(t)`, possibly obtained by aggregation and clustering of observed vehicle data. The decision model then uses these time-dependent values when defining feasible routes and calculating the objective.
+A strong answer says: the information model provides time-dependent travel times \(\tau_{ij}(t)\), possibly obtained by aggregation and clustering of observed vehicle data. The decision model then uses these time-dependent values when defining feasible routes and calculating the objective.
 
 ### 2.9 Course Distinction: Model Detail Is Not Automatically Better
 

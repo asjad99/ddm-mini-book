@@ -515,7 +515,7 @@ $$
 \hat J(\pi)=\frac{1}{N}\sum_{n=1}^{N}J^n(\pi)
 $$
 
-where \(J^n(\pi)\) is total cost in sample path `n`.
+where \(J^n(\pi)\) is total cost in sample path \(n\).
 
 **Properties**
 
@@ -789,7 +789,7 @@ To compare policies, test them under the same scenarios. Otherwise differences m
 
 **Formal paired comparison**
 
-For scenario `n`, compare:
+For scenario \(n\), compare:
 
 ```text
 difference_n = cost_A^n - cost_B^n

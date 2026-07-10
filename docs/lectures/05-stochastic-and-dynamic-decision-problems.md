@@ -384,9 +384,9 @@ The MDP recursion example in the slides is about a vehicle with limited fill lev
 
 | Component | Example content |
 | --- | --- |
-| Decision point `k` | before visiting the next customer |
+| Decision point \(k\) | before visiting the next customer |
 | State \(S_k\) | current position and fill level |
-| Decision `x` | go next (`N`) or replenish at depot (`A`) |
+| Decision \(x\) | go next (\(N\)) or replenish at depot (\(A\)) |
 | Reward/cost \(R(S_k,x)\) | travel time or penalty |
 | Post-decision state \(S_k^x\) | position/fill after the chosen action before demand is realized |
 | \(\omega_{k+1}\) | customer demand realization |
