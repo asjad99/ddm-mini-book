@@ -1373,7 +1373,7 @@ V(S_k^x)=\sum_{S_{k+1}}P(S_{k+1}\mid S_k,x)V(S_{k+1}).
 <div class="arithmatex">\[
 V(S_k)=\min_{x\in X(S_k)}\left[R(S_k,x)+V(S_k^x)\right].
 \]</div>
-<p>For maximization, replace <code>min</code> by <code>max</code>.</p>
+<p>For maximization, replace <span class="arithmatex">\(\min\)</span> by <span class="arithmatex">\(\max\)</span>.</p>
 <h3 id="128-exam-answer-templates-from-tutorials">12.8 Exam Answer Templates From Tutorials<a class="headerlink" href="#128-exam-answer-templates-from-tutorials" title="Permanent link">&para;</a></h3>
 <p><strong>Pizza delivery modeling answer</strong></p>
 <p>State <span class="arithmatex">\(S_k\)</span> should include current time, driver routes/availability, and open orders with locations, order times, and pizza quantities. Decision <span class="arithmatex">\(x\)</span> is whether to dispatch drivers and which orders to assign. Post-decision state <span class="arithmatex">\(S_k^x\)</span> updates driver routes and availability after the assignment. Stochastic information <span class="arithmatex">\(\omega_{k+1}\)</span> includes new orders, travel times, and preparation completion. The objective is to minimize expected delay, travel cost, and lateness penalties.</p>

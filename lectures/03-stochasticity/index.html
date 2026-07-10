@@ -1275,8 +1275,8 @@ P(a \le X \le b) = \text{area under the density from }a\text{ to }b
 \]</div>
 <p>where:</p>
 <ul>
-<li><code>q &gt;= 0</code> is a risk weight,</li>
-<li>larger <code>q</code> means the decision maker dislikes variability more.</li>
+<li><span class="arithmatex">\(q\ge 0\)</span> is a risk weight,</li>
+<li>larger <span class="arithmatex">\(q\)</span> means the decision maker dislikes variability more.</li>
 </ul>
 <p>Penalty for violating an uncertain constraint:</p>
 <div class="arithmatex">\[
@@ -1423,7 +1423,7 @@ P(T&gt;45)=0.3+0.1=0.4
 <div class="arithmatex">\[
 \text{score}(x)=\mathbb{E}[F(x,\omega)] + q\,\mathrm{Var}(F(x,\omega)).
 \]</div>
-<p><code>q</code> is the manager's risk weight. If <code>q=0</code>, the manager only cares about average cost. If <code>q</code> is large, the manager strongly dislikes unstable outcomes.</p>
+<p><span class="arithmatex">\(q\)</span> is the manager's risk weight. If <span class="arithmatex">\(q=0\)</span>, the manager only cares about average cost. If <span class="arithmatex">\(q\)</span> is large, the manager strongly dislikes unstable outcomes.</p>
 <p><strong>Constraint-violation penalty</strong></p>
 <p>If uncertain demand can violate capacity, a penalty model can use:</p>
 <div class="arithmatex">\[
@@ -1465,7 +1465,7 @@ P(T&gt;45)=0.3+0.1=0.4
 <div class="arithmatex">\[
 H(x)=(1-\lambda)\cdot \text{worst}(x)+\lambda\cdot \text{best}(x), \quad 0\le \lambda \le 1.
 \]</div>
-<p>Translation: <code>lambda</code> controls optimism. A high value puts more weight on the best case; a low value puts more weight on the worst case.</p>
+<p>Translation: <span class="arithmatex">\(\lambda\)</span> controls optimism. A high value puts more weight on the best case; a low value puts more weight on the worst case.</p>
 <p><strong>Minmax regret</strong></p>
 <p>Regret compares a decision with the best decision that could have been made if the scenario had been known:</p>
 <div class="arithmatex">\[

@@ -1522,7 +1522,7 @@ E[C_B] &amp;= 1.0\cdot35 \\
 <p>The travel-time case in the slides is a perfect example of why information modeling is work. The raw data does not arrive as a neat travel-time matrix. It arrives as vehicle positions, timestamps, street segments, speeds, outliers, missing observations, and uneven spatial coverage. The information model is the bridge from this messy data to a decision model a routing algorithm can use.</p>
 <p><img alt="DDM analytics pipeline" src="../../assets/diagrams/ddm-analytics-pipeline.svg" /></p>
 <p><strong>Formal representation</strong></p>
-<p>Let <code>tau_ij(t)</code> be the travel time from location <code>i</code> to location <code>j</code> if the vehicle starts at time <code>t</code>.</p>
+<p>Let <span class="arithmatex">\(\tau_{ij}(t)\)</span> be the travel time from location <span class="arithmatex">\(i\)</span> to location <span class="arithmatex">\(j\)</span> if the vehicle starts at time <span class="arithmatex">\(t\)</span>.</p>
 <p>A static model uses:</p>
 <div class="arithmatex">\[
 \tau_{ij}.
@@ -1575,7 +1575,7 @@ E[C_B] &amp;= 1.0\cdot35 \\
 </table>
 <p>A static model may produce one route for all start times. A time-dependent model may produce different sequences because the cost of visiting downtown changes over the day.</p>
 <p><strong>Exam phrasing</strong></p>
-<p>A strong answer says: the information model provides time-dependent travel times <code>tau_ij(t)</code>, possibly obtained by aggregation and clustering of observed vehicle data. The decision model then uses these time-dependent values when defining feasible routes and calculating the objective.</p>
+<p>A strong answer says: the information model provides time-dependent travel times <span class="arithmatex">\(\tau_{ij}(t)\)</span>, possibly obtained by aggregation and clustering of observed vehicle data. The decision model then uses these time-dependent values when defining feasible routes and calculating the objective.</p>
 <h3 id="29-course-distinction-model-detail-is-not-automatically-better">2.9 Course Distinction: Model Detail Is Not Automatically Better<a class="headerlink" href="#29-course-distinction-model-detail-is-not-automatically-better" title="Permanent link">&para;</a></h3>
 <p><strong>Intuition</strong></p>
 <p>The slides repeatedly show the same trade-off: more detailed information can improve decision quality, but it also increases model complexity. A business analyst should not simply ask for the most detailed model. They should ask whether the extra detail changes decisions enough to justify the extra complexity.</p>

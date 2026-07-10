@@ -1379,11 +1379,11 @@ E[F]=\sum_i p_iF_i
 <p><strong>Mental model</strong></p>
 <p>In stochastic decision making, the ideal objective often contains an expectation. But expectations can be hard to calculate exactly. Monte Carlo sampling replaces the impossible average over all futures with a practical average over sampled futures.</p>
 <p><strong>Formal definition</strong></p>
-<p>For a fixed decision <code>x</code>:</p>
+<p>For a fixed decision <span class="arithmatex">\(x\)</span>:</p>
 <div class="arithmatex">\[
 \mathbb{E}[F(x,\omega)] \approx \frac{1}{N}\sum_{n=1}^{N}F(x,\omega^n).
 \]</div>
-<p><code>N</code> is the number of sampled scenarios. <span class="arithmatex">\(\omega^n\)</span> is scenario <code>n</code>.</p>
+<p><span class="arithmatex">\(N\)</span> is the number of sampled scenarios. <span class="arithmatex">\(\omega^n\)</span> is scenario <span class="arithmatex">\(n\)</span>.</p>
 <p><strong>Worked example: choosing a delivery route</strong></p>
 <table>
 <thead>
